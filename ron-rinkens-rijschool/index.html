@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rijschool Ron Rinkens · Rijles in Landgraaf</title>
+<meta name="description" content="Rijschool Ron Rinkens in Landgraaf: rijlessen voor het B-rijbewijs, lespakketten, spoedcursus, tussentijdse toets en 2toDrive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F1EC;--bg-2:#E7E3DA;--ink:#14213D;--dark:#14213D;--dark-2:#1D2D4F;--acc:#F2B33D;--acc-ink:#14213D;--muted:#5D6577;--light:#F3F1EC;
+  --f:'Inter Tight',system-ui,sans-serif;--fd:'Archivo',system-ui,sans-serif;font-stretch:118%;
+  --pad:clamp(16px,2.4vw,36px);--ease:cubic-bezier(.65,.05,.36,1);--out:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.lbl{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.h2{font-family:var(--fd);font-size:clamp(32px,4.6vw,72px);line-height:1;letter-spacing:-.02em;font-weight:700;text-transform:uppercase;}
+.wrap{padding:0 var(--pad)}
+.line{display:block}
+.roll{display:inline-block;overflow:hidden;height:1.25em;line-height:1.25;vertical-align:top}
+.roll .r{display:block;transition:transform .5s var(--ease)}
+a:hover>.roll .r,a:focus-visible>.roll .r,button:hover>.roll .r{transform:translateY(-100%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:15px;transition:background .3s,transform .3s}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+
+/* demo-balk */
+.demo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:90;background:rgba(15,15,15,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#eee;font-size:12.5px;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.demo b{font-weight:600}
+@media(max-width:640px){.demo{font-size:11.5px;padding:7px 13px;bottom:10px}.demo .x{display:none}}
+
+/* loader */
+.pre{position:fixed;inset:0;z-index:95;background:var(--dark);color:var(--light);display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad)}
+.pre-w{font-family:var(--fd);font-size:clamp(44px,11vw,180px);font-weight:700;letter-spacing:-.04em;line-height:.9;overflow:hidden;display:flex;text-transform:uppercase;}
+.pre-w span{display:inline-block;white-space:pre}
+.pre-bar{height:3px;background:rgba(255,255,255,.15);margin-top:22px;overflow:hidden}
+.pre-bar i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.no-js .pre{display:none}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;gap:24px;padding:14px var(--pad);color:var(--light);transition:transform .5s var(--ease),background .4s,color .4s}
+.hdr.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink)}
+.hdr.hide{transform:translateY(-100%)}
+.logo{font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.logo em{font-style:normal;color:var(--acc)}
+.clock{font-size:13px;opacity:.75;white-space:nowrap}
+.hdr nav{display:flex;gap:22px;margin-left:auto;font-size:14px}
+.hdr .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:900px){.hdr nav,.clock{display:none}.hdr .btn{margin-left:auto}}
+@media(max-width:420px){.logo{font-size:16px}.hdr .btn{padding:0 14px;font-size:13px}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--light);overflow:hidden;background:var(--dark)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:112%;object-fit:cover;object-position:center 45%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.82) 100%)}
+.hero-in{position:relative;z-index:2;padding:120px var(--pad) 40px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-family:var(--fd);font-size:clamp(40px,6.4vw,108px);line-height:.95;letter-spacing:-.02em;font-weight:700;text-transform:uppercase;}
+.hl{display:block;overflow:hidden;padding-bottom:.04em}
+.hl>span{display:block}
+.hero-side{display:grid;gap:22px;justify-items:start;max-width:420px;justify-self:end}
+.hero-side p{font-size:17px;line-height:1.45;opacity:.9}
+.rv{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rv .s{display:flex;gap:2px;color:#F2B33D}
+.rv .s svg{width:16px;height:16px}
+.rv b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.rv small{display:block;font-size:12.5px;opacity:.8;line-height:1.3}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.bens{position:relative;z-index:2;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.2);margin:0 var(--pad);padding:20px 0 70px}
+.bens li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:500}
+.bi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--acc-ink);flex:0 0 38px}
+.bi svg{width:18px;height:18px}
+.corner{position:absolute;z-index:2;top:84px;right:var(--pad);text-align:right;font-size:12px;opacity:.8;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr}.hero-side{justify-self:start}.bens{grid-template-columns:1fr;gap:12px;padding-bottom:72px}.corner{display:none}}
+
+/* marquee */
+.marq{background:var(--acc);color:var(--acc-ink);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marq-t{display:inline-flex;align-items:center;gap:28px;padding-right:28px;font-family:var(--fd);font-size:clamp(22px,2.6vw,38px);font-weight:700;letter-spacing:-.02em;text-transform:uppercase;;animation:mq 28s linear infinite}
+.marq-t i{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.5}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* intro */
+.intro{padding:clamp(90px,14vh,170px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:32px}
+.intro .big{font-family:var(--fd);font-size:clamp(26px,3.3vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:500;max-width:24ch}
+.intro .big em{font-style:normal;color:var(--acc)}
+.intro-sub{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;color:var(--muted);font-size:16px;max-width:780px}
+@media(max-width:800px){.intro{grid-template-columns:1fr}.intro-sub{grid-column:1;grid-template-columns:1fr}}
+
+/* diensten slider */
+.svc{background:var(--dark);color:var(--light);padding:clamp(90px,13vh,150px) 0}
+.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad);margin-bottom:44px}
+.svc-ctrl{display:flex;align-items:center;gap:10px}
+.svc-ctrl button{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);display:grid;place-items:center;transition:background .3s}
+.svc-ctrl button:hover{background:rgba(255,255,255,.1)}
+.svc-ctrl svg{width:18px;height:18px}
+.svc-ctrl .cnt{font-size:13px;opacity:.7;min-width:56px;text-align:center}
+.track{display:flex;gap:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 8px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(270px,30vw,440px);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px}
+.card-img{aspect-ratio:4/5;overflow:hidden;border-radius:18px;background:var(--dark-2)}
+.card-img img{width:100%;height:116%;object-fit:cover;margin-top:-8%}
+.card h3{font-family:var(--fd);font-size:clamp(22px,1.9vw,30px);letter-spacing:-.02em;font-weight:700;line-height:1.05;margin:8px 0 10px;text-transform:uppercase;}
+.card p{font-size:15px;line-height:1.45;opacity:.72;max-width:38ch}
+.card .lbl{color:var(--acc)}
+@media(max-width:700px){.card{flex-basis:80vw}.svc-head{flex-direction:column;align-items:flex-start}}
+
+/* werkwijze: lijst + beeld */
+.how{padding:clamp(90px,13vh,150px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,90px)}
+.how-media{position:sticky;top:12vh;height:72vh;overflow:hidden;border-radius:18px;background:var(--bg-2)}
+.how-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.how-media img.on{opacity:1;transform:scale(1)}
+.how .h2{margin-bottom:36px}
+.steps{list-style:none}
+.step{position:relative;display:grid;grid-template-columns:60px 1fr;gap:12px;padding:26px 0;cursor:pointer}
+.step::before,.step::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.15}
+.step::after{opacity:1;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.step.on::after{transform:scaleX(1)}
+.step .n{font-size:13px;color:var(--muted);padding-top:8px}
+.step h3{font-family:var(--fd);font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;font-weight:700;line-height:1.1;transition:transform .5s var(--ease);text-transform:uppercase;}
+.step.on h3{transform:translateX(8px)}
+.step p{margin-top:8px;color:var(--muted);max-width:46ch}
+.st-img{display:none}
+@media(max-width:800px){.how{grid-template-columns:1fr}.how-media{display:none}.st-img{display:block;grid-column:1/3;aspect-ratio:16/10;overflow:hidden;border-radius:18px;margin-top:6px}.st-img img{width:100%;height:100%;object-fit:cover}}
+
+/* reviews */
+.rev{padding:clamp(70px,10vh,120px) var(--pad);border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.rev .score{font-family:var(--fd);font-size:clamp(96px,15vw,250px);line-height:.8;letter-spacing:-.06em;font-weight:700}
+.rev .stars{display:flex;gap:4px;color:#E09A1C;margin-bottom:18px}
+.rev .stars svg{width:22px;height:22px}
+.rev .src{margin-top:14px;color:var(--muted);font-size:14px}
+@media(max-width:700px){.rev{grid-template-columns:1fr}}
+
+/* contact */
+.foot{background:var(--dark);color:var(--light);padding:clamp(80px,12vh,140px) 0 0;overflow:hidden}
+.foot-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);padding:0 var(--pad)}
+.foot-top>div>p{margin-top:18px;opacity:.72;max-width:42ch}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:grid;gap:6px;font-size:13px;opacity:.9}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font-size:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px 14px;color:var(--light);width:100%}
+.form select option{color:#111}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--acc)}
+.form textarea{min-height:96px;resize:vertical}
+.form .btn{justify-self:start}
+.note{font-size:13px;opacity:.8;min-height:1.2em}
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--pad);padding:0 var(--pad);margin-top:clamp(56px,9vh,110px);font-size:14.5px}
+.info div{display:grid;gap:4px;align-content:start}
+.info .lbl{opacity:.5;font-size:11.5px}
+.word{display:flex;white-space:nowrap;font-family:var(--fd);font-weight:700;letter-spacing:-.05em;line-height:.8;padding:clamp(28px,5vh,56px) var(--pad) 0;overflow:hidden;text-transform:uppercase;}
+.word span{display:inline-block;white-space:pre}
+.foot-b{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px var(--pad) 80px;font-size:12.5px;opacity:.55;border-top:1px solid rgba(255,255,255,.15);margin-top:6px}
+@media(max-width:800px){.foot-top{grid-template-columns:1fr}.form{grid-template-columns:1fr}.info{grid-template-columns:1fr 1fr;row-gap:28px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.pre{display:none}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');</script>
+<div class="demo" role="note">Voorbeeld gemaakt door <b>Vaste Gast</b><span class="x"> voor Rijschool Ron Rinkens · foto's en teksten zijn voorbeelden</span></div>
+<div class="pre" aria-hidden="true"><div class="pre-w" id="preW"></div><div class="pre-bar"><i></i></div></div>
+
+<header class="hdr" id="hdr">
+  <a href="#top" class="logo">Ron Rinkens<em>.</em></a>
+  <span class="clock"><span data-time>--:--</span> · Landgraaf, NL</span>
+  <nav aria-label="Hoofdmenu">
+    <a href="#diensten"><span class="roll"><span class="r">Diensten</span><span class="r">Diensten</span></span></a>
+    <a href="#werkwijze"><span class="roll"><span class="r">Werkwijze</span><span class="r">Werkwijze</span></span></a>
+    <a href="#reviews"><span class="roll"><span class="r">Reviews</span><span class="r">Reviews</span></span></a>
+  </nav>
+  <a href="#contact" class="btn"><span class="roll"><span class="r">Aanmelden</span><span class="r">Aanmelden</span></span></a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg"><img src="https://images.unsplash.com/photo-1578041262130-633307b3bfd6?w=2200&q=80&auto=format&fit=crop" alt="Leerling achter het stuur tijdens een rijles" fetchpriority="high"></div>
+    <div class="corner">Rijschool<br>Landgraaf, Limburg</div>
+    <div class="hero-in">
+      <h1 aria-label="Rijbewijs halen in Landgraaf."><span class="hl"><span>Rijbewijs</span></span><span class="hl"><span>halen in</span></span><span class="hl"><span>Landgraaf.</span></span></h1>
+      <div class="hero-side">
+        <p class="hf">Rijlessen voor je B-rijbewijs met een vaste instructeur. Van je eerste les tot je examen, in je eigen tempo.</p>
+        <a class="rv hf" href="#reviews"><span class="s"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg></span><span><b>5,0</b></span><small>10 reviews op Facebook<br>gemiddeld 5,0 sterren</small></a>
+        <div class="hero-btns hf"><a href="#contact" class="btn"><span class="roll"><span class="r">Aanmelden</span><span class="r">Aanmelden</span></span></a><a href="#diensten" class="btn ghost"><span class="roll"><span class="r">Bekijk de lessen</span><span class="r">Bekijk de lessen</span></span></a></div>
+      </div>
+    </div>
+    <ul class="bens"><li><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg></span><span>Vaste instructeur</span></li><li><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Spoedcursus mogelijk</span></li><li><span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><span>Lessen in Parkstad</span></li></ul>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="marq-t"><span>Rijlespakketten</span><i></i><span>Losse lessen</span><i></i><span>Spoedcursus</span><i></i><span>Tussentijdse toets</span><i></i><span>2toDrive</span><i></i><span>Hulp bij theorie</span><i></i><span>Rijlespakketten</span><i></i><span>Losse lessen</span><i></i><span>Spoedcursus</span><i></i><span>Tussentijdse toets</span><i></i><span>2toDrive</span><i></i><span>Hulp bij theorie</span><i></i><span>Rijlespakketten</span><i></i><span>Losse lessen</span><i></i><span>Spoedcursus</span><i></i><span>Tussentijdse toets</span><i></i><span>2toDrive</span><i></i><span>Hulp bij theorie</span><i></i><span>Rijlespakketten</span><i></i><span>Losse lessen</span><i></i><span>Spoedcursus</span><i></i><span>Tussentijdse toets</span><i></i><span>2toDrive</span><i></i><span>Hulp bij theorie</span><i></i><span>Rijlespakketten</span><i></i><span>Losse lessen</span><i></i><span>Spoedcursus</span><i></i><span>Tussentijdse toets</span><i></i><span>2toDrive</span><i></i><span>Hulp bij theorie</span><i></i><span>Rijlespakketten</span><i></i><span>Losse lessen</span><i></i><span>Spoedcursus</span><i></i><span>Tussentijdse toets</span><i></i><span>2toDrive</span><i></i><span>Hulp bij theorie</span><i></i></div></div>
+
+  <section class="intro">
+    <p class="lbl">Over Ron</p>
+    <p class="big words">Rijles bij één <em>vaste</em> instructeur. Je weet wie er naast je zit, en Ron weet precies waar jij staat.</p>
+    <div class="intro-sub"><p data-fade>Rijschool Ron Rinkens geeft rijles in Landgraaf en de rest van Parkstad, met een vaste instructeur die jou en je voortgang kent.</p><p data-fade>Of je nu zo snel mogelijk wilt slagen of rustig wilt beginnen: samen maken we een plan dat bij jou past.</p></div>
+  </section>
+
+  <section class="svc" id="diensten">
+    <div class="svc-head">
+      <h2 class="h2" data-split>Kies hoe je wilt leren</h2>
+      <div class="svc-ctrl">
+        <button type="button" id="sPrev" aria-label="Vorige dienst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="cnt"><span id="sNum">01</span> / 06</span>
+        <button type="button" id="sNext" aria-label="Volgende dienst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="track" id="track"><article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1527593167147-e9c94a5883e6?w=900&q=80&auto=format&fit=crop" alt="Vrouw rijdt in een auto" loading="lazy" data-par></div><div class="card-b"><span class="lbl">01</span><h3>Rijlespakketten</h3><p>Een pakket lessen met een duidelijk plan, zodat je weet waar je staat en wanneer je klaar bent voor examen.</p></div></article><article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1612805144400-88c7821bf36f?w=900&q=80&auto=format&fit=crop" alt="Handen aan het stuur" loading="lazy" data-par></div><div class="card-b"><span class="lbl">02</span><h3>Losse lessen</h3><p>Liever per les? Dat kan ook. Handig als je al gereden hebt of een paar extra lessen wilt.</p></div></article><article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1777620659283-58b88ac292de?w=900&q=80&auto=format&fit=crop" alt="Bochtige weg door het bos" loading="lazy" data-par></div><div class="card-b"><span class="lbl">03</span><h3>Spoedcursus</h3><p>Snel je rijbewijs? In een spoedcursus rijd je veel lessen in korte tijd, gericht op je examen.</p></div></article><article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1630406144797-821be1f35d75?w=900&q=80&auto=format&fit=crop" alt="Instructeur met klembord bij de auto" loading="lazy" data-par></div><div class="card-b"><span class="lbl">04</span><h3>Tussentijdse toets</h3><p>Oefen het examen alvast onder echte omstandigheden. Slaag je, dan krijg je vrijstelling voor een deel van het praktijkexamen.</p></div></article><article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1773063449875-332dff62b6e3?w=900&q=80&auto=format&fit=crop" alt="Man en vrouw samen in de auto" loading="lazy" data-par></div><div class="card-b"><span class="lbl">05</span><h3>2toDrive</h3><p>Begin vanaf 16,5 jaar met rijlessen en rijd na je examen tot je 18e met een coach naast je.</p></div></article><article class="card"><div class="card-img"><img src="https://images.unsplash.com/photo-1578041262130-633307b3bfd6?w=900&q=80&auto=format&fit=crop" alt="Leerling achter het stuur" loading="lazy" data-par></div><div class="card-b"><span class="lbl">06</span><h3>Hulp bij theorie</h3><p>Tips en hulp bij je theorie-examen, zodat je goed voorbereid achter het stuur stapt.</p></div></article></div>
+  </section>
+
+  <section class="how" id="werkwijze">
+    <div class="how-media" id="howMedia"><img src="https://images.unsplash.com/photo-1630406144797-821be1f35d75?w=1400&q=80&auto=format&fit=crop" alt="Aanmelden" loading="lazy" class="on"><img src="https://images.unsplash.com/photo-1612805144400-88c7821bf36f?w=1400&q=80&auto=format&fit=crop" alt="Eerste les" loading="lazy" class=""><img src="https://images.unsplash.com/photo-1527593167147-e9c94a5883e6?w=1400&q=80&auto=format&fit=crop" alt="Lessen en toets" loading="lazy" class=""><img src="https://images.unsplash.com/photo-1777620659283-58b88ac292de?w=1400&q=80&auto=format&fit=crop" alt="Examen" loading="lazy" class=""></div>
+    <div>
+      <p class="lbl" style="color:var(--muted);margin-bottom:14px">Werkwijze</p>
+      <h2 class="h2" data-split>Van aanmelden tot rijbewijs</h2>
+      <ol class="steps" id="steps"><li class="step on" tabindex="0"><span class="n">01</span><div><h3>Aanmelden</h3><p>Laat je gegevens achter. Ron belt je om kennis te maken en je vragen te beantwoorden.</p></div><span class="st-img"><img src="https://images.unsplash.com/photo-1630406144797-821be1f35d75?w=800&q=80&auto=format&fit=crop" alt="" loading="lazy"></span></li><li class="step" tabindex="0"><span class="n">02</span><div><h3>Eerste les</h3><p>In de eerste les kijken we wat je al kunt en hoeveel lessen je ongeveer nodig hebt.</p></div><span class="st-img"><img src="https://images.unsplash.com/photo-1612805144400-88c7821bf36f?w=800&q=80&auto=format&fit=crop" alt="" loading="lazy"></span></li><li class="step" tabindex="0"><span class="n">03</span><div><h3>Lessen en toets</h3><p>Je rijdt je lessen en kunt een tussentijdse toets doen om het examen te oefenen.</p></div><span class="st-img"><img src="https://images.unsplash.com/photo-1527593167147-e9c94a5883e6?w=800&q=80&auto=format&fit=crop" alt="" loading="lazy"></span></li><li class="step" tabindex="0"><span class="n">04</span><div><h3>Examen</h3><p>Ron meldt je aan voor het examen als je er klaar voor bent. Dan is het jouw moment.</p></div><span class="st-img"><img src="https://images.unsplash.com/photo-1777620659283-58b88ac292de?w=800&q=80&auto=format&fit=crop" alt="" loading="lazy"></span></li></ol>
+    </div>
+  </section>
+
+  <section class="rev" id="reviews">
+    <div class="score" data-count="5.0">5,0</div>
+    <div>
+      <div class="stars"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg></div>
+      <p class="h2" style="font-size:clamp(26px,3vw,46px)" data-split>Gemiddeld een 5,0 op Facebook</p>
+      <p class="src">Gebaseerd op 10 reviews op Facebook</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-top">
+    <div><h2 class="h2" data-split>Klaar om te beginnen?</h2><p>Meld je aan en Ron neemt contact met je op om je eerste les in te plannen.</p></div>
+    <form class="form" id="form" novalidate>
+      <label>Naam<input name="naam" autocomplete="name" required></label>
+      <label>Telefoonnummer<input name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label>Leeftijd<input name="leeftijd" inputmode="numeric"></label><label>Al eerder gereden?<select name="ervaring"><option>Nee, ik begin net</option><option>Ja, een paar lessen</option><option>Ja, veel lessen</option></select></label>
+      <label class="full">Waar heb je interesse in?<select name="dienst"><option>Rijlespakketten</option><option>Losse lessen</option><option>Spoedcursus</option><option>Tussentijdse toets</option><option>2toDrive</option><option>Hulp bij theorie</option></select></label>
+      <label class="full">Opmerking<textarea name="msg" placeholder="Bijvoorbeeld: ik wil voor de zomer mijn rijbewijs halen"></textarea></label>
+      <button class="btn" type="submit"><span class="roll"><span class="r">Aanmelden</span><span class="r">Aanmelden</span></span></button>
+      <p class="note full" id="note" role="status"></p>
+    </form>
+  </div>
+  <div class="info"><div><span class="lbl">Adres</span><span>Stiftstraat 19<br>Landgraaf</span></div><div><span class="lbl">Lesgebied</span><span>Landgraaf en Parkstad</span></div><div><span class="lbl">Rijbewijs</span><span>B (auto)</span></div><div><span class="lbl">Volg ons</span><a href="https://www.facebook.com/pages/category/Education/Rijschool-Ron-Rinkens-1406848472956159/" rel="noopener">Facebook</a></div></div>
+  <div class="word" id="word" aria-hidden="true"></div>
+  <div class="foot-b"><span>© Rijschool Ron Rinkens</span><span>Voorbeeldontwerp door Vaste Gast · 06 14 36 97 85</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG = !!(window.gsap && window.ScrollTrigger && window.SplitText);
+const WORD = "RON RINKENS";
+const letters = [...WORD].map(ch => `<span>${ch}</span>`).join('');
+$('#preW').innerHTML = letters; $('#word').innerHTML = letters;
+const fit = el => { el.style.fontSize = '100px'; const sp = el.querySelectorAll('span'); const w = sp[sp.length-1].getBoundingClientRect().right - sp[0].getBoundingClientRect().left; const cs = getComputedStyle(el); const av = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (w > 0) el.style.fontSize = (100*av/w*.98) + 'px'; };
+const fitAll = () => fit($('#word')); fitAll(); addEventListener('resize', fitAll); document.fonts && document.fonts.ready.then(fitAll);
+
+/* klok */
+const fmt = new Intl.DateTimeFormat('nl-NL', {timeZone:'Europe/Amsterdam', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+const tick = () => $$('[data-time]').forEach(e => e.textContent = fmt.format(new Date())); tick(); setInterval(tick, 10000);
+
+/* formulier (demo) */
+$('#form').addEventListener('submit', e => { e.preventDefault(); $('#note').textContent = "Dit is een voorbeeld. Op de echte website komt je aanmelding direct bij Rijschool Ron Rinkens binnen."; });
+
+/* header: verbergt bij omlaag scrollen, wordt licht na de hero */
+const hdr = $('#hdr'); let lastY = 0;
+const onScroll = () => { const y = scrollY; hdr.classList.toggle('hide', y > 240 && y > lastY + 2); if (y < lastY - 2 || y < 240) hdr.classList.remove('hide'); lastY = y; hdr.classList.toggle('solid', y > innerHeight*.85); };
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* diensten-slider */
+const track = $('#track'), cards = $$('.card');
+const cur = () => { const l = track.scrollLeft; let b = 0, d = 1e9; cards.forEach((c,i) => { const dd = Math.abs(c.offsetLeft - cards[0].offsetLeft - l); if (dd < d) { d = dd; b = i; } }); return b; };
+const upd = () => $('#sNum').textContent = String(cur()+1).padStart(2,'0');
+track.addEventListener('scroll', () => requestAnimationFrame(upd), {passive:true});
+const go = d => { const i = Math.max(0, Math.min(cards.length-1, cur()+d)); track.scrollTo({left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth'}); };
+$('#sPrev').addEventListener('click', () => go(-1)); $('#sNext').addEventListener('click', () => go(1));
+
+/* werkwijze: beeld wisselt */
+const steps = $$('.step'), simgs = $$('#howMedia img'); let sc = 0;
+const setStep = i => { if (i === sc) return; steps[sc].classList.remove('on'); simgs[sc].classList.remove('on'); sc = i; steps[i].classList.add('on'); simgs[i].classList.add('on'); };
+steps.forEach((el,i) => ['mouseenter','focus','click'].forEach(ev => el.addEventListener(ev, () => setStep(i))));
+
+/* woord voor woord oplichten */
+$$('.words').forEach(el => { if (reduce) return; const walk = n => { [...n.childNodes].forEach(ch => { if (ch.nodeType === 3) { const f = document.createDocumentFragment(); ch.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const s = document.createElement('span'); s.className = 'w'; s.style.opacity = .18; s.style.transition = 'opacity .45s ease'; s.textContent = w; f.append(s); } }); ch.replaceWith(f); } else if (ch.nodeType === 1) walk(ch); }); }; walk(el); });
+const wo = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.querySelectorAll('.w').forEach((s,i) => setTimeout(() => s.style.opacity = 1, i*70)); wo.unobserve(e.target); }), {threshold:.2});
+$$('.words').forEach(el => wo.observe(el));
+
+if (!hasG || reduce) { $('.pre') && $('.pre').remove(); }
+else {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  let lenis;
+  if (window.Lenis) {
+    lenis = new Lenis({lerp:.1, wheelMultiplier:.8});
+    lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = $(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, {duration:1.4}); } }));
+  }
+  /* loader -> hero */
+  const pre = $('.pre');
+  gsap.set('#preW span', {yPercent:110}); gsap.set('.hl>span', {yPercent:110}); gsap.set('.hf, .bens li, .corner', {opacity:0, y:18});
+  gsap.set('.hero-bg img', {scale:1.18});
+  lenis && lenis.stop();
+  gsap.timeline({delay:.15})
+    .to('#preW span', {yPercent:0, duration:.8, stagger:.035, ease:'power3.out'}, 0)
+    .to('.pre-bar i', {scaleX:1, duration:1.2, ease:'power2.inOut'}, 0)
+    .to('#preW span', {yPercent:-110, duration:.6, stagger:.02, ease:'power3.in'}, 1.25)
+    .to(pre, {clipPath:'inset(0 0 100% 0)', duration:.9, ease:'power4.inOut'}, 1.6)
+    .to('.hero-bg img', {scale:1, duration:1.8, ease:'power3.out'}, 1.7)
+    .to('.hl>span', {yPercent:0, duration:1.1, stagger:.09, ease:'power4.out'}, 1.9)
+    .to('.hf, .bens li, .corner', {opacity:1, y:0, duration:.9, stagger:.07, ease:'power3.out'}, 2.1)
+    .add(() => { pre.remove(); lenis && lenis.start(); ScrollTrigger.refresh(); });
+  gsap.to('.hero-bg img', {yPercent:-8, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+  /* koppen regel voor regel */
+  $$('[data-split]').forEach(el => SplitText.create(el, {type:'lines', mask:'lines', linesClass:'line', autoSplit:true, onSplit: s => gsap.from(s.lines, {yPercent:100, duration:.85, stagger:.06, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 90%'}})}));
+  gsap.utils.toArray('[data-fade]').forEach((el,i) => gsap.from(el, {opacity:0, y:24, duration:.9, ease:'power3.out', delay:(i%2)*.12, scrollTrigger:{trigger:el, start:'top 92%'}}));
+  /* parallax op kaartbeelden */
+  $$('[data-par]').forEach(im => gsap.fromTo(im, {yPercent:-6}, {yPercent:6, ease:'none', scrollTrigger:{trigger:im.parentElement, start:'top bottom', end:'bottom top', scrub:.5}}));
+  gsap.from('.card', {x:80, opacity:0, duration:1, stagger:.08, ease:'power3.out', scrollTrigger:{trigger:'#track', start:'top 85%'}});
+  /* echte score telt op */
+  const big = $('[data-count]'), o = {v:0}, tgt = parseFloat(big.dataset.count);
+  gsap.to(o, {v:tgt, duration:1.5, ease:'power2.out', scrollTrigger:{trigger:big, start:'top 85%', once:true}, onUpdate:() => big.textContent = o.v.toFixed(1).replace('.',',')});
+  gsap.from('.rev .stars svg', {opacity:0, y:10, stagger:.08, duration:.6, scrollTrigger:{trigger:big, start:'top 85%', once:true}});
+  /* woordmerk */
+  gsap.from('#word span', {yPercent:110, opacity:0, duration:.9, stagger:.04, ease:'power3.out', scrollTrigger:{trigger:'#word', start:'top 95%', once:true}});
+  setTimeout(() => ScrollTrigger.refresh(), 1500);
+}
+}
+</script>
+</body>
+</html>
