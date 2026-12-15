@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lash &amp; Brow by Raphaely · Wimpers en wenkbrauwen in Eindhoven</title>
+<meta name="description" content="Lash &amp; Brow by Raphaely in Eindhoven: wimperextensions en wenkbrauwen stylen in een rustige studio bij het Victoriapark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,300;125,400;125,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nude:#F0ECE6;      /* achtergrond: huidtint */
+  --nude-2:#E4D9D2;
+  --mokka:#1E2224;     /* donker: diepe mokka-roos */
+  --mokka-2:#46323D;
+  --roos:#B5976A;      /* accent: poederroze */
+  --ink:#1A1D1F;
+  --muted:#6A6A66;
+  --wit:#FBF7F3;
+  --exp:"Zalando Sans Expanded","Archivo",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --pad:clamp(16px,2.2vw,32px);
+  --ease:cubic-bezier(.77,0,.175,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--body);background:var(--nude);color:var(--ink);font-size:16px;line-height:1.5;font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-transform:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--roos);outline-offset:3px}
+.exp{font-family:var(--exp);font-stretch:125%;text-transform:uppercase;letter-spacing:.02em}
+.lbl{font-family:var(--exp);font-stretch:125%;text-transform:uppercase;font-size:11.5px;letter-spacing:.06em;font-weight:400}
+.h2{font-family:var(--exp);font-stretch:125%;text-transform:uppercase;font-weight:400;font-size:clamp(24px,2.7vw,40px);line-height:1.12;letter-spacing:.01em}
+.wrap{padding:0 var(--pad)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--mokka);color:var(--wit);font-family:var(--exp);font-stretch:125%;text-transform:uppercase;font-size:12px;letter-spacing:.06em;transition:background .4s}
+.cta:hover{background:var(--mokka-2)}
+.cta.light{background:var(--wit);color:var(--mokka)}
+.roll{display:inline-block;overflow:hidden;height:1.25em;line-height:1.25;vertical-align:middle}
+.roll .r{display:block;transition:transform .6s var(--ease)}
+a:hover>.roll .r,button:hover>.roll .r,a:focus-visible>.roll .r{transform:translateY(-100%)}
+[data-fade]{transition:opacity 1s ease,transform 1s var(--ease)}
+.js-fade [data-fade]{opacity:0;transform:translateY(24px)}
+.js-fade [data-fade].is-in{opacity:1;transform:none}
+
+/* demo-balk */
+.demo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:rgba(30,34,36,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#F2E7DF;font-size:12.5px;padding:9px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.demo b{font-weight:500}
+@media(max-width:600px){.demo{font-size:11.5px;padding:7px 13px;bottom:10px}.demo .x{display:none}}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:90;background:var(--nude);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .9s ease,visibility .9s}
+.loader.is-hidden{opacity:0;visibility:hidden}
+.loader-row{display:flex;align-items:center;gap:clamp(16px,3vw,40px)}
+.loader-logo{font-family:var(--exp);font-stretch:125%;font-size:clamp(40px,6vw,84px);letter-spacing:.04em;font-weight:400}
+.loader-bar{width:180px;height:1px;background:rgba(30,34,36,.15);position:relative}
+.loader-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--mokka)}
+.no-js .loader{display:none}
+
+/* header */
+.head{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:stretch;justify-content:space-between;height:64px;background:rgba(240,236,230,0);transition:background .5s,color .5s,border-color .5s;color:var(--wit);border-bottom:1px solid rgba(251,247,243,.25)}
+.head.solid{background:rgba(240,236,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);border-color:rgba(30,34,36,.12)}
+.logo{display:flex;align-items:center;padding:0 var(--pad);font-family:var(--exp);font-stretch:125%;font-size:20px;letter-spacing:.06em}
+.head-r{display:flex;align-items:stretch}
+.head-r a,.head-r button{display:flex;align-items:center;padding:0 clamp(14px,2vw,28px);border-left:1px solid currentColor;border-left-color:rgba(127,127,127,.25)}
+.head-r .book{background:var(--mokka);color:var(--wit)}
+@media(max-width:700px){.head-r .hide-s{display:none}}
+
+/* fullscreen menu */
+.menu{position:fixed;inset:0;z-index:70;background:var(--mokka);color:var(--nude);display:grid;grid-template-columns:1fr 1fr;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease),visibility 0s .9s}
+.menu.is-open{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .9s var(--ease)}
+.menu-l{padding:calc(64px + 6vh) var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.menu-l ul{list-style:none;display:grid;gap:6px}
+.menu-l a{font-family:var(--exp);font-stretch:125%;text-transform:uppercase;font-size:clamp(26px,3.4vw,52px);line-height:1.1;transition:opacity .4s}
+.menu-l ul:hover a{opacity:.4}.menu-l ul a:hover{opacity:1}
+.menu-r{position:relative;overflow:hidden}
+.menu-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.menu-r img.on{opacity:1}
+.menu-close{position:absolute;top:0;right:0;height:64px;padding:0 var(--pad);z-index:2}
+@media(max-width:700px){.menu{grid-template-columns:1fr}.menu-r{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;color:var(--wit)}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:112%;object-fit:cover;object-position:60% 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,14,14,.28),rgba(30,14,14,0) 30%,rgba(30,14,14,0) 50%,rgba(30,14,14,.55));pointer-events:none}
+.hero-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--pad) calc(var(--pad) + 44px)}
+.hero h1{max-width:30ch;font-family:var(--body);font-weight:300;font-size:clamp(18px,1.6vw,24px);line-height:1.3;margin-bottom:18px}
+.hero-word{font-family:var(--exp);font-stretch:125%;font-weight:400;line-height:.78;letter-spacing:.02em;white-space:nowrap;display:flex;overflow:hidden}
+.hero-word span{display:inline-block}
+.hero-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;padding-top:12px;border-top:1px solid rgba(251,247,243,.35)}
+.hero-labels span:nth-child(2){text-align:center}.hero-labels span:nth-child(3){text-align:right}
+.hero-side{position:absolute;z-index:2;right:var(--pad);top:calc(64px + 4vh);max-width:300px;text-align:right}
+.hero-side p{font-size:15px;line-height:1.45;margin-bottom:18px;opacity:.9}
+@media(max-width:700px){.hero-side{left:var(--pad);right:var(--pad);text-align:left;max-width:none}.hero-labels span:nth-child(2){display:none}.hero-labels{grid-template-columns:1fr 1fr}}
+
+/* behandelingen: lijst + beeldwissel */
+.treat{padding:clamp(96px,14vh,170px) var(--pad);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:start}
+.treat-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.treat-list{list-style:none;border-top:1px solid rgba(30,34,36,.18)}
+.treat-item{border-bottom:1px solid rgba(30,34,36,.18)}
+.treat-item a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:24px 0;cursor:pointer}
+.treat-item .n{font-size:13px;color:var(--muted)}
+.treat-item .t{font-family:var(--exp);font-stretch:125%;text-transform:uppercase;font-size:clamp(20px,2.1vw,32px);line-height:1.1;transition:transform .6s var(--ease),color .4s}
+.treat-item .d{grid-column:2/4;font-size:15px;color:var(--muted);max-width:52ch;max-height:0;overflow:hidden;transition:max-height .7s var(--ease),margin .7s var(--ease)}
+.treat-item .arr{font-size:13px;color:var(--muted);transition:transform .5s var(--ease)}
+.treat-item.on .t{transform:translateX(10px);color:var(--mokka)}
+.treat-item.on .d{max-height:120px;margin-top:6px}
+.treat-item.on .arr{transform:translateX(-6px)}
+.treat-imgs{position:sticky;top:96px;aspect-ratio:4/5;overflow:hidden;background:var(--nude-2)}
+.treat-imgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.treat-imgs img.on{opacity:1}
+@media(max-width:800px){.treat{grid-template-columns:1fr}.treat-imgs{position:relative;top:auto;order:-1;aspect-ratio:4/3}.treat-head{flex-direction:column;align-items:flex-start}.treat-item .d{max-height:none;margin-top:6px}}
+
+/* onthul: woord voor woord */
+.reveal{padding:clamp(80px,12vh,150px) var(--pad);text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px;border-top:1px solid rgba(30,34,36,.12)}
+.reveal .h2{max-width:22ch}
+.reveal p.big{font-size:clamp(19px,1.8vw,26px);line-height:1.4;font-weight:300;max-width:46ch}
+.reveal .btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.cta.ghost{background:transparent;color:var(--mokka);border:1px solid var(--mokka)}
+.cta.ghost:hover{background:var(--mokka);color:var(--wit)}
+
+/* aanpak-slider */
+.appr{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--mokka);color:var(--wit)}
+.appr-item{position:absolute;inset:0;z-index:0}
+.appr-item.sa-visible{z-index:2}.appr-item.sa-above{z-index:3}
+.appr-bg{position:absolute;inset:0;overflow:hidden}
+.appr-bg img{width:100%;height:100%;object-fit:cover}
+.appr-bg::after{content:"";position:absolute;inset:0;background:rgba(30,14,14,.32)}
+.appr-over{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 52px);width:clamp(150px,20vw,300px);aspect-ratio:3/4;overflow:hidden!important;z-index:2}
+.appr-over img{width:100%;height:100%;object-fit:cover}
+.appr-text{position:absolute;left:var(--pad);bottom:calc(var(--pad) + 52px);z-index:2;max-width:560px}
+.appr-text .num{font-family:var(--exp);font-stretch:125%;font-size:clamp(60px,9vw,140px);line-height:.85;font-weight:300}
+.appr-text .h2{margin:14px 0 12px}
+.appr-text p{font-size:16px;line-height:1.5;opacity:.88;max-width:44ch}
+.appr-label{position:absolute;top:calc(64px + var(--pad));left:var(--pad);z-index:5}
+.appr-ctrl{position:absolute;top:calc(64px + var(--pad) - 14px);right:var(--pad);z-index:5;display:flex;gap:8px}
+.appr-ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,247,243,.5);display:grid;place-items:center;transition:background .4s}
+.appr-ctrl button:hover{background:rgba(251,247,243,.15)}
+.appr-ctrl svg{width:18px;height:18px}
+.appr-item .appr-bg img,.appr-item .appr-over img,.appr-item .appr-text{will-change:transform,opacity}
+@media(max-width:700px){.appr-over{width:110px;top:calc(64px + 80px);bottom:auto}}
+
+/* team: tekstwissel + zwevende beelden */
+.team-pin{position:relative;height:190vh}
+.team{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px var(--pad);overflow:hidden}
+.team-txt{display:flex;flex-direction:column;align-items:center;gap:22px;max-width:760px;position:relative;z-index:2}
+.team-txt .main{font-family:var(--exp);font-stretch:125%;text-transform:uppercase;font-size:clamp(24px,3vw,46px);line-height:1.12}
+.team-txt .clip{clip-path:inset(0 0 0 0);transition:clip-path .7s var(--ease)}
+.team-txt .clip.out{clip-path:inset(0 0 100% 0)}
+.team-txt .clip.in-from{clip-path:inset(100% 0 0 0);transition:none}
+.float{position:absolute;overflow:hidden;will-change:transform;z-index:1}
+.float img{width:100%;height:100%;object-fit:cover}
+.f1{left:7%;top:18%;width:clamp(110px,12vw,200px);aspect-ratio:3/4}
+.f2{right:9%;top:12%;width:clamp(100px,10vw,170px);aspect-ratio:1}
+.f3{right:14%;bottom:12%;width:clamp(120px,13vw,220px);aspect-ratio:4/5}
+.f4{left:13%;bottom:9%;width:clamp(90px,9vw,150px);aspect-ratio:1}
+@media(max-width:700px){.f1{left:-6%;top:6%}.f2{right:-4%;top:4%}.f3{right:-6%;bottom:4%}.f4{left:-4%;bottom:6%}}
+
+/* reviews */
+.rev{padding:clamp(80px,12vh,140px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--pad);align-items:end;border-top:1px solid rgba(30,34,36,.12)}
+.rev .score{font-family:var(--exp);font-stretch:125%;font-weight:300;font-size:clamp(90px,14vw,230px);line-height:.8;color:var(--mokka)}
+.rev .stars{display:flex;gap:5px;color:var(--roos);margin-bottom:16px}.rev .stars svg{width:20px;height:20px}
+.rev .src{margin-top:16px;font-size:13px;color:var(--muted)}
+@media(max-width:700px){.rev{grid-template-columns:1fr}}
+
+/* footer */
+.foot{background:var(--mokka);color:var(--nude);padding:clamp(80px,12vh,140px) var(--pad) 0}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:var(--pad)}
+.foot-top .q{font-size:clamp(20px,1.9vw,28px);line-height:1.3;font-weight:300;max-width:24ch}
+.foot-top .col{display:grid;gap:6px;align-content:start;font-size:15px}
+.foot-top .col .lbl{opacity:.55;margin-bottom:6px}
+.foot-word{font-family:var(--exp);font-stretch:125%;font-weight:400;line-height:.78;white-space:nowrap;display:flex;margin-top:clamp(64px,10vh,120px);overflow:hidden}
+.foot-word span{display:inline-block}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0 80px;margin-top:18px;border-top:1px solid rgba(240,236,230,.2);font-size:12.5px;opacity:.6}
+@media(max-width:800px){.foot-top{grid-template-columns:1fr 1fr;row-gap:36px}.foot-top .q{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}.loader{display:none}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');</script>
+
+<div class="demo" role="note">Voorbeeld gemaakt door <b>Vaste Gast</b><span class="x"> voor Lash &amp; Brow by Raphaely · foto's en teksten zijn voorbeelden</span></div>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-row"><span class="lbl l-left">Lashes &amp; brows</span><span class="loader-logo">RS</span><span class="lbl l-right">Eindhoven</span></div>
+  <div class="loader-row"><div class="loader-bar"><i></i></div><span class="lbl"><span class="count">0</span>%</span></div>
+</div>
+
+<header class="head" id="head">
+  <a href="#top" class="logo" aria-label="Lash &amp; Brow by Raphaely, naar boven">RAPHAELY</a>
+  <div class="head-r lbl">
+    <a href="#behandelingen" class="hide-s"><span class="roll"><span class="r">Behandelingen</span><span class="r">Behandelingen</span></span></a>
+    <a href="#contact" class="book"><span class="roll"><span class="r">Afspraak maken</span><span class="r">Afspraak maken</span></span></a>
+    <button type="button" id="openMenu" aria-expanded="false" aria-controls="menu"><span class="roll"><span class="r">Menu</span><span class="r">Menu</span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <button type="button" class="menu-close lbl" id="closeMenu">Sluiten</button>
+  <div class="menu-l">
+    <ul>
+      <li><a href="#behandelingen" data-img="0">Behandelingen</a></li>
+      <li><a href="#aanpak" data-img="1">Onze aanpak</a></li>
+      <li><a href="#team" data-img="2">Over Rapha</a></li>
+      <li><a href="#reviews" data-img="3">Ervaringen</a></li>
+      <li><a href="#contact" data-img="0">Contact</a></li>
+    </ul>
+    <div class="lbl" style="opacity:.6">Lash &amp; Brow by Raphaely · Eindhoven</div>
+  </div>
+  <div class="menu-r" id="menuImgs"></div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1639629509821-c54cdd984227?w=2200&q=80&auto=format&fit=crop" alt="Close-up van een oog met lange, verzorgde wimpers" fetchpriority="high"></div>
+    <div class="hero-side">
+      <p data-fade>Wimpers en wenkbrauwen die bij jouw gezicht passen. Met zorg gezet door Rapha, in een rustige studio bij het Victoriapark.</p>
+      <a href="#contact" class="cta light" data-fade><span class="roll"><span class="r">Afspraak maken</span><span class="r">Afspraak maken</span></span></a>
+    </div>
+    <div class="hero-in">
+      <h1 data-fade>Lash &amp; Brow by Raphaely, de studio voor wimpers en wenkbrauwen in Eindhoven</h1>
+      <div class="hero-word" id="heroWord" aria-hidden="true"></div>
+      <div class="hero-labels lbl"><span>Lashes</span><span>Brows</span><span>Eindhoven, Brabant</span></div>
+    </div>
+  </section>
+
+  <section class="treat" id="behandelingen">
+    <div class="treat-head">
+      <h2 class="h2" data-fade>Behandelingen</h2>
+      <p class="lbl" style="color:var(--muted)" data-fade>Beweeg over een behandeling</p>
+    </div>
+    <ul class="treat-list" id="treatList"></ul>
+    <div class="treat-imgs" id="treatImgs"></div>
+  </section>
+
+  <section class="reveal">
+    <h2 class="h2 words">Elke ochtend wakker worden met mooie wimpers</h2>
+    <p class="big words">Wimpers en wenkbrauwen die bij jou passen, zonder dat het nep oogt. Rapha neemt de tijd om de look af te stemmen op jouw ogen, zodat je er elke dag plezier van hebt.</p>
+    <div class="btns">
+      <a href="#contact" class="cta"><span class="roll"><span class="r">Afspraak maken</span><span class="r">Afspraak maken</span></span></a>
+      <a href="#aanpak" class="cta ghost"><span class="roll"><span class="r">Onze aanpak</span><span class="r">Onze aanpak</span></span></a>
+    </div>
+  </section>
+
+  <section class="appr" id="aanpak">
+    <p class="appr-label lbl">Onze aanpak</p>
+    <div class="appr-ctrl">
+      <button type="button" id="aPrev" aria-label="Vorige"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="aNext" aria-label="Volgende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div id="apprItems"></div>
+  </section>
+
+  <div class="team-pin" id="team">
+    <section class="team">
+      <div class="float f1"><img src="img/brow-lift.jpg" alt="" loading="lazy"></div>
+      <div class="float f2"><img src="img/producten.jpg" alt="" loading="lazy"></div>
+      <div class="float f3"><img src="img/make-up.jpg" alt="" loading="lazy"></div>
+      <div class="float f4"><img src="img/lash-behandeling.jpg" alt="" loading="lazy"></div>
+      <div class="team-txt">
+        <p class="lbl clip" id="tTop">Over Rapha</p>
+        <p class="main clip" id="tMain">Professioneel, zorgvuldig en altijd op tijd.</p>
+        <a href="#contact" class="cta clip" id="tCta"><span class="r">Maak kennis</span></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="rev" id="reviews">
+    <div class="score" data-count>5,0</div>
+    <div>
+      <div class="stars" aria-hidden="true"></div>
+      <p class="h2" data-fade>Gemiddeld een 5,0 op Google</p>
+      <p class="src" data-fade>Gebaseerd op 7 Google-reviews</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-top">
+    <p class="q">Een vraag of meteen een afspraak? Je bent welkom in de studio.</p>
+    <div class="col"><span class="lbl">Afspraak</span><a href="#contact">Online boeken</a><a href="https://www.instagram.com/raphavafa.beautyy/" rel="noopener">Via Instagram</a></div>
+    <div class="col"><span class="lbl">Studio</span><span>Victoriapark</span><span>Eindhoven</span></div>
+    <div class="col"><span class="lbl">Volg ons</span><a href="https://www.instagram.com/raphavafa.beautyy/" rel="noopener">Instagram</a></div>
+  </div>
+  <div class="foot-word" id="footWord" aria-hidden="true"></div>
+  <div class="foot-bottom"><span>© Lash &amp; Brow by Raphaely</span><span>Voorbeeldontwerp door Vaste Gast · ma t/m za 9.00-17.00</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+<script>
+{
+const U = (id,w) => id.startsWith('img/') ? id : `https://images.unsplash.com/${id}?w=${w||1400}&q=80&auto=format&fit=crop`;
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG = !!(window.gsap && window.ScrollTrigger);
+
+/* ---------- inhoud ---------- */
+const treat = [
+  {t:'Wimperextensions', d:'Volle, verzorgde wimpers die passen bij je ogen, van natuurlijk tot uitgesproken.', img:'img/lash-behandeling.jpg'},
+  {t:'Wimpers bijwerken', d:'Houd je set mooi vol. Na een paar weken vullen we je wimpers weer aan.', img:'img/lash-lift.jpg'},
+  {t:'Wenkbrauwen stylen', d:'Wenkbrauwen in een mooie vorm die je gezicht laat spreken.', img:'img/brow-lift.jpg'},
+  {t:'Advies op maat', d:'Twijfel je welke look bij je past? We kijken samen naar je ogen en je wensen.', img:'img/studio.jpg'},
+];
+const appr = [
+  {t:'Eerst je wensen', d:'We bespreken welke look bij je ogen past, van natuurlijk tot vol. Pas dan beginnen we.', bg:'photo-1785860945533-918a531bcdeb', ov:'img/lash-behandeling.jpg'},
+  {t:'Rust in de studio', d:'Een rustige, comfortabele studio waar je even kunt liggen en bijkomen.', bg:'photo-1792792747504-35e67572f529', ov:'img/producten.jpg'},
+  {t:'Mooi blijvend resultaat', d:'Wimpers die netjes blijven zitten, zodat je er weken plezier van hebt.', bg:'photo-1786520995824-c14b85944263', ov:'img/lash-lift.jpg'},
+];
+const menuImgs = ['img/lash-lift.jpg','img/lash-behandeling.jpg','img/studio.jpg','img/producten.jpg'];
+
+$('#treatList').innerHTML = treat.map((x,i)=>`<li class="treat-item${i?'':' on'}" data-fade><a href="#contact"><span class="n">0${i+1}</span><span class="t">${x.t}</span><span class="arr">Afspraak →</span><span class="d">${x.d}</span></a></li>`).join('');
+$('#treatImgs').innerHTML = treat.map((x,i)=>`<img src="${U(x.img,1200)}" alt="${x.t}" loading="lazy" class="${i?'':'on'}">`).join('');
+$('#apprItems').innerHTML = appr.map((x,i)=>`<div class="appr-item"><div class="appr-bg"><img src="${U(x.bg,2000)}" alt="" loading="lazy"></div><div class="appr-over"><img src="${U(x.ov,700)}" alt="" loading="lazy"></div><div class="appr-text"><div class="num">0${i+1}</div><p class="h2">${x.t}</p><p>${x.d}</p></div></div>`).join('');
+$('#menuImgs').innerHTML = menuImgs.map((id,i)=>`<img src="${U(id,1200)}" alt="" class="${i?'':'on'}">`).join('');
+$('.rev .stars').innerHTML = '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L10 14.8 4.6 17.7l1.2-5.9L1.4 7.7l6-.7z"/></svg>'.repeat(5);
+const letters = [...'RAPHA'].map(c=>`<span>${c}</span>`).join('');
+$('#heroWord').innerHTML = letters; $('#footWord').innerHTML = letters;
+
+/* woordmerk precies op breedte */
+const fit = el => { el.style.fontSize='100px'; const sp = el.querySelectorAll('span'); const w = sp[sp.length-1].getBoundingClientRect().right - sp[0].getBoundingClientRect().left; if (w>0) el.style.fontSize = (100*el.clientWidth/w*.985)+'px'; };
+const fitAll = () => { fit($('#heroWord')); fit($('#footWord')); };
+fitAll(); addEventListener('resize', fitAll); document.fonts && document.fonts.ready.then(fitAll);
+
+/* header wordt licht na de hero */
+const head = $('#head');
+const onScroll = () => head.classList.toggle('solid', scrollY > innerHeight*.85);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* fullscreen menu met beeldwissel */
+const menu = $('#menu'), mImgs = [...document.querySelectorAll('#menuImgs img')];
+let lenis;
+const openM = () => { menu.classList.add('is-open'); menu.setAttribute('aria-hidden','false'); $('#openMenu').setAttribute('aria-expanded','true'); lenis && lenis.stop(); };
+const closeM = () => { menu.classList.remove('is-open'); menu.setAttribute('aria-hidden','true'); $('#openMenu').setAttribute('aria-expanded','false'); lenis && lenis.start(); };
+$('#openMenu').addEventListener('click', openM); $('#closeMenu').addEventListener('click', closeM);
+addEventListener('keydown', e => { if (e.key==='Escape') closeM(); });
+menu.querySelectorAll('a').forEach(a => { a.addEventListener('mouseenter', () => mImgs.forEach((im,i)=>im.classList.toggle('on', i==a.dataset.img))); a.addEventListener('click', closeM); });
+
+/* behandelingen: titels wisselen beeld */
+const tItems = [...document.querySelectorAll('.treat-item')], tImgs = [...document.querySelectorAll('#treatImgs img')];
+tItems.forEach((it,i) => ['mouseenter','focusin'].forEach(ev => it.addEventListener(ev, () => { tItems.forEach((x,j)=>x.classList.toggle('on', i===j)); tImgs.forEach((x,j)=>x.classList.toggle('on', i===j)); })));
+
+/* data-fade: zacht binnenkomen, met vertraging per broertje */
+if ('IntersectionObserver' in window && !reduce) {
+  document.documentElement.classList.add('js-fade');
+  const fadeObs = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; const sib = [...el.parentNode.children].filter(s=>s.hasAttribute('data-fade')); el.style.transitionDelay = Math.max(0, sib.indexOf(el))*.15+'s'; el.classList.add('is-in'); fadeObs.unobserve(el); }), {threshold:.2, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('[data-fade]').forEach(el => fadeObs.observe(el));
+}
+
+/* woord voor woord oplichten */
+document.querySelectorAll('.words').forEach(el => { const txt = el.textContent; el.innerHTML = txt.split(/(\s+)/).map(w => /\s+/.test(w) ? w : `<span style="opacity:${reduce?1:.2};transition:opacity .4s ease">${w}</span>`).join(''); });
+const wordObs = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.querySelectorAll('span').forEach((s,i) => setTimeout(()=>s.style.opacity='1', i*90)); wordObs.unobserve(e.target); }), {threshold:.15});
+document.querySelectorAll('.words').forEach(el => wordObs.observe(el));
+
+/* aanpak-slider: achtergrond, overlay en tekst schuiven met vertraging */
+(() => {
+  const items = [...document.querySelectorAll('.appr-item')];
+  const parts = it => ({bg:it.querySelector('.appr-bg img'), ov:it.querySelector('.appr-over img'), tx:it.querySelector('.appr-text')});
+  const DUR = reduce ? 1 : 1200, DEL = 250, E = 'cubic-bezier(0.77, 0, 0.175, 1)', E2 = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+  const W = d => (d==='right'?'':'-')+innerWidth+'px', P = d => d==='right'?'100%':'-100%';
+  const set = (el,x,o) => { el.style.transition='none'; el.style.transform=`translateX(${x})`; if (o!=null) el.style.opacity=o; el.getBoundingClientRect(); };
+  const go = (el,x,delay,o,dur,ease) => { dur=dur||DUR; ease=ease||E; let t=`transform ${dur}ms ${ease} ${delay||0}ms`; if (o!=null) t+=`, opacity ${dur}ms ${ease} ${delay||0}ms`; el.style.transition=t; el.style.transform=`translateX(${x})`; if (o!=null) el.style.opacity=o; };
+  let cur = 0, busy = false, timer;
+  items.forEach((it,i) => { const p = parts(it); if (!i) { it.classList.add('sa-visible'); set(p.bg,'0px'); set(p.ov,'0%'); set(p.tx,'0px',1); } else { set(p.bg,W('right')); set(p.ov,P('right')); set(p.tx,'0px',0); } });
+  const show = (n,dir) => {
+    if (busy || n===cur) return; busy = true;
+    const a = items[cur], b = items[n], pa = parts(a), pb = parts(b), R = dir==='right';
+    a.classList.add('sa-visible'); b.classList.add('sa-above');
+    set(pb.bg, W(R?'right':'left')); set(pb.ov, P(R?'right':'left')); set(pb.tx, R?'40px':'-40px', 0);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      go(pa.bg, W(R?'left':'right'), 0); go(pb.bg, '0px', 0);
+      go(pa.ov, P(R?'left':'right'), DEL); go(pb.ov, '0%', DEL);
+      go(pa.tx, R?'-40px':'40px', DEL, 0, DUR*.8, E2); go(pb.tx, '0px', DEL, 1, DUR*.9, E2);
+    }));
+    setTimeout(() => { a.classList.remove('sa-visible','sa-above'); b.classList.remove('sa-above'); b.classList.add('sa-visible'); cur = n; busy = false; }, DUR+DEL+60);
+  };
+  const auto = () => { clearInterval(timer); timer = setInterval(() => show((cur+1)%items.length,'right'), 5000); };
+  $('#aNext').addEventListener('click', () => { show((cur+1)%items.length,'right'); auto(); });
+  $('#aPrev').addEventListener('click', () => { show((cur-1+items.length)%items.length,'left'); auto(); });
+  if (!reduce) auto();
+})();
+
+/* team: tekst wisselt met een clip-path als je verder scrollt */
+(() => {
+  const states = [
+    {top:'Over Rapha', main:'Professioneel, zorgvuldig en altijd op tijd.', cta:'Maak kennis'},
+    {top:'Bij Raphaely', main:'Jij kiest de look, Rapha zorgt voor de details.', cta:'Plan je afspraak'},
+  ];
+  const els = [$('#tTop'), $('#tMain'), $('#tCta')];
+  let st = 0, busy = false, want = 0;
+  const swap = () => {
+    if (busy || want===st) return; busy = true;
+    els.forEach(e => e.classList.add('out'));
+    setTimeout(() => {
+      const s = states[want];
+      els[0].textContent = s.top; els[1].textContent = s.main; els[2].querySelector('.r').textContent = s.cta;
+      els.forEach(e => { e.classList.remove('out'); e.classList.add('in-from'); e.getBoundingClientRect(); e.classList.remove('in-from'); });
+      setTimeout(() => { st = want; busy = false; swap(); }, 720);
+    }, reduce ? 0 : 700);
+  };
+  const sec = $('#team');
+  const check = () => { const r = sec.getBoundingClientRect(); const prog = -r.top / Math.max(1, r.height - innerHeight); want = prog > .45 ? 1 : 0; swap(); };
+  addEventListener('scroll', check, {passive:true}); check();
+})();
+
+/* zwevende beelden: parallax + magneet naar de muis */
+if (matchMedia('(hover: hover)').matches && !reduce) {
+  const sec = $('.team'); const fl = [...document.querySelectorAll('.float')];
+  const cfg = [{p:32,r:200,s:.55},{p:24,r:220,s:.6},{p:38,r:180,s:.5},{p:28,r:200,s:.5}];
+  const st = fl.map(() => ({x:0,y:0})); let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+  const lerp = (a,b,t) => a+(b-a)*t;
+  const loop = () => {
+    const b = sec.getBoundingClientRect();
+    if (b.bottom > 0 && b.top < innerHeight) {
+      const u = (mx-b.left)/b.width-.5, v = (my-b.top)/b.height-.5;
+      fl.forEach((el,i) => { const c = cfg[i], s = st[i], r = el.getBoundingClientRect(); const dx = mx-(r.left+r.width/2), dy = my-(r.top+r.height/2), d = Math.hypot(dx,dy); let kx=0, ky=0; if (d < c.r) { const f = (1-d/c.r)*c.s; kx = dx*f; ky = dy*f; } const t = d < c.r ? .14 : .08; s.x = lerp(s.x, u*c.p+kx, t); s.y = lerp(s.y, v*c.p+ky, t); el.style.transform = `translate(${s.x.toFixed(2)}px,${s.y.toFixed(2)}px)`; });
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+/* loader: teller 0-100, logo en teksten komen binnen */
+(() => {
+  const L = $('.loader'); if (!L) return;
+  if (reduce) { L.remove(); return; }
+  const logo = $('.loader-logo'), le = $('.l-left'), ri = $('.l-right'), cnt = $('.count'), bar = $('.loader-bar i');
+  [logo,le,ri].forEach(v => { v.style.opacity='0'; v.style.transform = v===le ? 'translateX(20px)' : v===ri ? 'translateX(-20px)' : 'scale(.92)'; });
+  setTimeout(() => { logo.style.transition='opacity 700ms ease, transform 700ms ease'; logo.style.opacity='1'; logo.style.transform='scale(1)'; }, 200);
+  setTimeout(() => [le,ri].forEach(v => { v.style.transition='opacity 700ms ease, transform 700ms ease'; v.style.opacity='1'; v.style.transform='translateX(0)'; }), 500);
+  const t0 = performance.now();
+  (function step(t){ const p = Math.min((t-t0)/2000,1), e = p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2; cnt.textContent = Math.round(e*100); bar.style.width = (e*100)+'%'; if (p<1) requestAnimationFrame(step); })(t0);
+  document.documentElement.style.overflow='hidden';
+  setTimeout(() => { L.classList.add('is-hidden'); document.documentElement.style.overflow=''; heroIn(); setTimeout(()=>L.remove(), 1000); }, 2900);
+})();
+
+function heroIn(){
+  if (!hasG || reduce) return;
+  gsap.fromTo('.hero-img img', {scale:1.15}, {scale:1, duration:2.2, ease:'power3.out'});
+  gsap.fromTo('#heroWord span', {yPercent:105}, {yPercent:0, duration:1.3, stagger:.07, ease:'power4.out', delay:.15});
+  gsap.fromTo('.hero-labels', {opacity:0}, {opacity:1, duration:1, delay:.8});
+}
+
+/* ---------- GSAP / Lenis ---------- */
+if (hasG && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.set('#heroWord span', {yPercent:105});
+  if (window.Lenis) {
+    lenis = new Lenis({duration:1.2, easing:t => Math.min(1, 1.001 - Math.pow(2, -10*t)), smoothWheel:true, touchMultiplier:2});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const t = document.querySelector(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, {duration:1.5}); } }));
+  }
+  /* parallax op beelden */
+  gsap.to('.hero-img img', {yPercent:-10, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+  gsap.fromTo('#treatImgs', {clipPath:'inset(12% 8% 12% 8%)'}, {clipPath:'inset(0% 0% 0% 0%)', ease:'none', scrollTrigger:{trigger:'#treatImgs', start:'top 90%', end:'top 30%', scrub:true}});
+  /* score telt op */
+  const sc = document.querySelector('[data-count]'); const o = {v:0};
+  gsap.to(o, {v:5, duration:1.4, ease:'power2.out', scrollTrigger:{trigger:sc, start:'top 85%', once:true}, onUpdate:() => sc.textContent = o.v.toFixed(1).replace('.',',')});
+  /* footer-woordmerk */
+  gsap.fromTo('#footWord span', {yPercent:105}, {yPercent:0, duration:1.2, stagger:.07, ease:'power4.out', scrollTrigger:{trigger:'#footWord', start:'top 95%', once:true}});
+  setTimeout(() => ScrollTrigger.refresh(), 1500);
+}
+}
+</script>
+</body>
+</html>
