@@ -17,8 +17,8 @@
 <link rel="icon" href="assets/icoon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icoon-180.png">
 <link rel="preload" href="assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/webp" href="assets/studio-s.webp" media="(max-width:860px),(max-width:1100px) and (orientation:portrait)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" imagesrcset="assets/studio-m.webp 1300w, assets/studio.webp 2240w" imagesizes="66vw" media="(min-width:1101px),(min-width:861px) and (orientation:landscape)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/wagen-s.webp" media="(max-width:860px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/wagen.webp" media="(min-width:861px)" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["LocalBusiness", "EducationalOrganization"], "@id": "https://www.rijschoolfijten.nl/#rijschool", "name": "Rijschool Fijten", "description": "Auto- en motorrijschool in Brunssum. Al meer dan 50 jaar dé vertrouwde naam in de regio.", "url": "https://www.rijschoolfijten.nl/", "image": "https://www.rijschoolfijten.nl/assets/deel.jpg", "telephone": "+31620626749", "email": "info@rijschoolfijten.nl", "address": {"@type": "PostalAddress", "streetAddress": "Limburgia Plantsoen 77", "postalCode": "6445 XD", "addressLocality": "Brunssum", "addressRegion": "Limburg", "addressCountry": "NL"}, "areaServed": ["Brunssum", "Heerlen", "Parkstad"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Rijlessen", "itemListElement": [{"@type": "Offer", "name": "Autorijles 60 minuten", "price": "57", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 30 lessen", "price": "1900", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 35 lessen", "price": "2410", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 40 lessen", "price": "2685", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 45 lessen", "price": "2960", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorrijles 60 minuten", "price": "57", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 12 lessen", "price": "1045", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 15 lessen", "price": "1210", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 20 lessen", "price": "1485", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 25 lessen", "price": "1760", "priceCurrency": "EUR"}]}}</script>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(assets/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -67,11 +67,24 @@ h2{font-size:clamp(34px,3.6vw,54px);line-height:1.12}
 .menu .knop{margin-top:auto;flex:none}
 
 /* voorpagina */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,10fr);align-items:center;gap:0;max-width:1760px;margin-inline:auto;padding-left:max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)));min-height:min(calc(100svh - 84px),900px)}
-@media(min-width:1760px){.hero{padding-left:calc(220px + var(--pad))}}
-.wagen img{width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 16%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 16%,#000 80%,transparent);mask-composite:intersect}
+.hero{--kop:84px;--tekst:210px;--b:min(70vw,1240px,(100svh - var(--kop) - var(--tekst))*2);--cx:50%;position:relative}
+.js .hero{height:calc(230svh - var(--kop))}
+.podium{position:sticky;top:var(--kop);height:calc(100svh - var(--kop));min-height:440px;overflow:hidden}
+.wagen{position:absolute;width:calc(var(--b)*1.44);aspect-ratio:8/5;left:calc(var(--cx) - var(--b)*.72);top:calc((100% - var(--tekst) - var(--b)*.43)/2 - var(--b)*.185);transform-origin:37.78% 47.08%}
+.wagen img{width:100%;height:100%}
+.wagen i{position:absolute;left:37.78%;top:46.6%;width:34%;aspect-ratio:1.5;transform:translate(-50%,-50%);opacity:var(--licht,.12);mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,250,236,.8),rgba(255,244,220,.24) 34%,rgba(255,244,220,.07) 64%,transparent)}
+.wagen i+i{left:17.4%;top:44.2%;width:17%}
+.schim,.hint{pointer-events:none}.schim{position:absolute;inset:45% 0 0;opacity:0;background:linear-gradient(transparent,rgba(14,16,17,.86) 55%,var(--zwart))}
+.tekst,.slot{position:absolute;inset:auto 0 0;max-width:calc(1320px);margin-inline:auto;padding:0 var(--pad) 76px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 48px;align-items:end}
+.tekst .regel,.slot .regel{grid-column:1/-1;margin:0}
+.slot{visibility:hidden}html:not(.js) .slot,html:not(.js) .hint{display:none}
+.slot .groot{font-size:clamp(36px,4.2vw,60px);font-weight:600;line-height:1.08;letter-spacing:-.03em}
+.slot div{display:flex;flex-wrap:wrap;gap:12px}
+.knop.stil{background:rgba(14,16,17,.55);color:var(--wit);box-shadow:inset 0 0 0 1px rgba(246,245,242,.45)}.knop.stil:hover{box-shadow:inset 0 0 0 1px var(--wit)}
+.hint{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:15px;color:var(--zacht)}
+.hint::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 10px;border:solid var(--goud);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .regel{color:var(--goud);font-weight:500;font-size:clamp(18px,1.4vw,20px);margin-bottom:16px}
-.hero .in{margin:20px 0 32px;max-width:32ch}
+.hero h1{font-size:clamp(36px,4.2vw,60px)}
 
 /* waarom */
 .deel{padding-block:var(--ruim)}#auto,#motor{padding-top:0}h3[id]{scroll-margin-top:12px}
@@ -159,12 +172,10 @@ footer a{display:inline-block;padding:4px 0}
 @media(max-width:1060px){.pakketten{grid-template-columns:1fr 1fr}}
 @media(max-width:860px),(max-width:1100px) and (orientation:portrait){
   .kop .vak{height:74px}.menu-kop{min-height:74px}
-  .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:0}
-  .wagen{order:-1}.wagen img{width:auto;height:min(75vw,54svh);margin-inline:auto}.wagen img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent)}
-  .tekst{padding:0 var(--pad) 20px}
-  .hero .in{max-width:34ch;margin:16px 0 26px}.hero .knop{width:100%;max-width:460px}
-  .regel{margin-bottom:12px}
-  .over,.leskop,.weten,.twee,.los{grid-template-columns:1fr}
+  .hero{--kop:74px;--tekst:352px;--b:min(95vw,(100svh - var(--kop) - var(--tekst))*2.3)}
+  .tekst,.slot{grid-template-columns:1fr;gap:14px;padding-bottom:64px}
+  .tekst .in{max-width:34ch}.hero .knop{width:100%;max-width:460px}.slot div{flex-wrap:nowrap;max-width:520px}.slot .knop{padding-inline:12px;flex:1}
+  .over,.leskop,.weten,.twee,.los{grid-template-columns:minmax(0,1fr)}
   .wegen{max-width:none}
   .contact{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   footer{grid-template-columns:1fr}
@@ -181,8 +192,8 @@ footer a{display:inline-block;padding:4px 0}
   .pak{display:grid;grid-template-columns:auto 1fr;align-items:baseline;padding:22px 20px}.pak-p{grid-column:2;grid-row:1;margin:0;text-align:right;font-size:26px}.pak-i,.pak-k{grid-column:1/-1}.pak-i{margin:14px 0 4px}
   form{grid-template-columns:1fr}.stuur .knop{width:100%}
 }
-@media(max-height:560px) and (min-width:600px) and (orientation:landscape){.hero{display:grid;grid-template-columns:5fr 6fr;align-items:center;min-height:calc(100svh - 74px)}.wagen{order:0}.wagen img{width:100%;height:auto}.tekst{padding-right:0}.hero h1{font-size:34px}}
-@media(max-width:350px){h1{font-size:36px}.merk{font-size:22px}.merk span{font-size:13px;white-space:nowrap}.duim a{font-size:15px}.pak-n b{font-size:40px}.kop .vak{gap:12px}}
+@media(max-height:560px) and (min-width:600px) and (orientation:landscape){.hero{--kop:74px;--tekst:20px;--b:52vw;--cx:71%}.podium{min-height:280px}.tekst,.slot{grid-template-columns:minmax(0,40%);padding-bottom:28px;gap:10px}.hero h1,.slot .groot{font-size:32px}.tekst .in{font-size:16px}.schim{inset:0;background:linear-gradient(90deg,var(--zwart) 20%,transparent 75%)}.hint{display:none}}
+@media(max-width:350px){.slagen{padding-inline:18px}.slagen h3{font-size:20px}.ring{width:78px;height:78px}.ring b{font-size:19px}.hero h1,.slot .groot{font-size:31px}.hero .regel{font-size:16px}.merk{font-size:22px}.merk span{font-size:13px;white-space:nowrap}.duim a{font-size:15px}.pak-n b{font-size:40px}.kop .vak{gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -211,15 +222,21 @@ footer a{display:inline-block;padding:4px 0}
 </dialog>
 
 <main id="inhoud">
-<section class="hero" id="top">
-  <div class="tekst">
+<section class="hero" id="top"><div class="podium">
+  <div class="wagen" id="wagen"><picture><source media="(max-width:860px)" srcset="assets/wagen-s.webp" width="1800" height="1125"><img src="assets/wagen.webp" width="2880" height="1800" alt="De zwarte Mercedes lesauto van Rijschool Fijten" fetchpriority="high"></picture><i></i><i></i></div>
+  <div class="schim" id="schim"></div>
+  <div class="tekst" id="tekst">
     <p class="regel">Jouw rijbewijs begint hier</p>
     <h1>Met vertrouwen de weg op.</h1>
-    <p class="in">Al meer dan 50 jaar dé vertrouwde naam in de regio Brunssum, Heerlen, Parkstad en omstreken.</p>
     <a class="knop" href="#aanmelden" data-kies="Auto: gratis proefles">Plan je gratis proefles</a>
   </div>
-  <div class="wagen"><picture><source media="(max-width:860px),(max-width:1100px) and (orientation:portrait)" srcset="assets/studio-s.webp" width="1100" height="825"><img src="assets/studio.webp" srcset="assets/studio-m.webp 1300w, assets/studio.webp 2240w" sizes="66vw" width="2240" height="1425" alt="De zwarte Mercedes lesauto van Rijschool Fijten" fetchpriority="high"></picture></div>
-</section>
+  <div class="slot" id="slot">
+    <p class="regel">Persoonlijke aanpak</p>
+    <p class="groot">Je proefles is gratis.</p>
+    <div><a class="knop" href="#aanmelden" data-kies="Auto: gratis proefles">Aanmelden</a><a class="knop stil" href="#prijs-auto">De prijzen</a></div>
+  </div>
+  <p class="hint" id="hint">Scroll</p>
+</div></section>
 
 <section class="deel vak over" id="over" aria-labelledby="waarom">
   <div>
@@ -361,11 +378,44 @@ footer a{display:inline-block;padding:4px 0}
     $$('.slagen').forEach(e => zien.observe(e));
   }
 
+  /* voorpagina: de camera rijdt mee met het scrollen, van de hele auto naar de koplamp; daarna komt de tekst op.
+     Het loopt alleen als de bezoeker zelf scrolt, dus ook met 'minder beweging' aan. */
+  const top = $('#top'), podium = top.firstElementChild, wagen = $('#wagen'), tekst = $('#tekst'), slot = $('#slot'), hint = $('#hint'), schim = $('#schim');
+  const deel = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a))), zacht = k => k * k * (3 - 2 * k);
+  let nu = -1, bezig = 0, dx = 0, dy = 0, zoom = 2;
+  const meet = () => {
+    const B = podium.clientWidth, H = podium.clientHeight, liggend = B > 860 || B > H;
+    dx = B * (H < 420 ? .76 : liggend ? .62 : .66) - (wagen.offsetLeft + wagen.offsetWidth * .3778);
+    dy = H * (liggend ? .40 : H < 560 ? .27 : .34) - (wagen.offsetTop + wagen.offsetHeight * .4708);
+    zoom = H < 420 ? 1.7 : liggend ? 2.05 : 2;
+  };
+  const toon = (el, k, y) => { el.style.opacity = k; el.style.transform = `translateY(${y}px)`; el.style.visibility = k > .01 ? 'visible' : 'hidden'; };
+  const zet = p => {
+    const k = zacht(deel(p, 0, .72));
+    wagen.style.transform = `translate(${dx * k}px,${dy * k}px) scale(${Math.pow(zoom, k)})`;
+    wagen.style.setProperty('--licht', .12 + .88 * zacht(deel(p, .3, .75)));
+    const weg = deel(p, .04, .26); toon(tekst, 1 - weg, -40 * weg); hint.style.opacity = 1 - deel(p, 0, .1);
+    schim.style.opacity = deel(p, .45, .7);
+    slot.style.visibility = p > .55 ? 'visible' : 'hidden';
+    [...slot.children].forEach((el, i) => { const o = zacht(deel(p, .56 + i * .05, .74 + i * .05)); toon(el, o, 70 * (1 - o)); });
+  };
+  const doel = () => deel(scrollY, 0, top.offsetHeight - podium.offsetHeight);
+  let vorig = 0;
+  const rij = tijd => {
+    const d = doel(), f = 1 - Math.exp(-Math.min(100, tijd - vorig) / 90); vorig = tijd;
+    nu = Math.abs(d - nu) < .0006 ? d : nu + (d - nu) * f; zet(nu);
+    bezig = nu === d ? 0 : requestAnimationFrame(rij);
+  };
+  const start = () => { if (!bezig && nu !== doel()) { vorig = performance.now(); bezig = requestAnimationFrame(rij); } };
+  meet(); nu = doel(); zet(nu);
+  addEventListener('scroll', start, {passive: true});
+  addEventListener('resize', () => { meet(); nu = doel(); zet(nu); });
+
   /* lijn onder de kop en vaste knoppen op de telefoon */
   const kop = $('#kop'), duim = $('#duim'), contact = $('#contact');
   const kijk = () => {
     kop.classList.toggle('vast', scrollY > 12);
-    duim.classList.toggle('aan', scrollY > innerHeight * .75 && contact.getBoundingClientRect().top > innerHeight * .55);
+    duim.classList.toggle('aan', top.getBoundingClientRect().bottom < innerHeight * .85 && contact.getBoundingClientRect().top > innerHeight * .55);
   };
   addEventListener('scroll', kijk, {passive: true}); addEventListener('resize', kijk); kijk();
 
