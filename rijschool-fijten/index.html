@@ -15,6 +15,7 @@
 <meta property="og:image" content="https://www.rijschoolfijten.nl/assets/deel.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icoon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icoon-180.png">
 <link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" imagesrcset="assets/auto-s.webp 640w, assets/auto.webp 1013w" imagesizes="(max-width:1100px) 94vw, 52vw" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["LocalBusiness", "EducationalOrganization"], "@id": "https://www.rijschoolfijten.nl/#rijschool", "name": "Rijschool Fijten", "description": "Auto- en motorrijschool in Brunssum. Al meer dan 50 jaar een begrip in de regio.", "url": "https://www.rijschoolfijten.nl/", "image": "https://www.rijschoolfijten.nl/assets/deel.jpg", "telephone": "+31620626749", "email": "info@rijschoolfijten.nl", "address": {"@type": "PostalAddress", "streetAddress": "Limburgia Plantsoen 77", "postalCode": "6445 XD", "addressLocality": "Brunssum", "addressRegion": "Limburg", "addressCountry": "NL"}, "areaServed": ["Brunssum", "Heerlen", "Parkstad"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Rijlessen", "itemListElement": [{"@type": "Offer", "name": "Autorijles 60 minuten", "price": "57", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 20 lessen", "price": "1350", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 30 lessen", "price": "1900", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 35 lessen", "price": "2410", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 40 lessen", "price": "2685", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorrijles 60 minuten", "price": "57", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 12 lessen", "price": "1045", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 15 lessen", "price": "1210", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 20 lessen", "price": "1485", "priceCurrency": "EUR"}]}}</script>
@@ -136,6 +137,9 @@ li:first-child>.p .p-p{color:var(--blauw);transition:color .25s}
 .helm :focus-visible{outline-color:#fff}
 
 /* goed om te weten */
+.stem{padding:clamp(80px,13vh,150px) var(--pad) 0}
+.stem blockquote{font:800 clamp(32px,5.4vw,92px)/1.08 var(--kop);letter-spacing:-.03em;color:var(--blauw);max-width:17ch;text-wrap:balance}
+.stem figcaption{margin-top:20px;font-size:18px;font-weight:500}
 .weten{padding:clamp(80px,13vh,150px) var(--pad)}
 .weten dl{margin-top:clamp(34px,6vh,70px);border-top:2px solid var(--inkt)}
 .weten dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px clamp(28px,6vw,110px);padding:22px 0;border-bottom:1px solid var(--lijn)}
@@ -165,6 +169,7 @@ input:focus,select:focus,textarea:focus{background-color:rgba(255,255,255,.17);b
 .stuur .lijn{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}.stuur .lijn:hover{background:rgba(255,255,255,.12)}
 .uitleg{font-size:17px;max-width:60ch}
 footer{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:26px 40px;margin-top:clamp(70px,12vh,140px);padding-top:26px;border-top:1px solid rgba(255,255,255,.32);font-size:17px}
+.uitleg a{text-decoration:underline;text-underline-offset:4px}.uitleg.klaar{padding:18px 20px;border-radius:14px;background:#fff;color:var(--inkt);font-weight:500}
 footer a{display:inline-block;padding:4px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 /* vaste knoppen op telefoon */
@@ -291,6 +296,11 @@ footer a{display:inline-block;padding:4px 0;text-decoration:underline;text-under
   </div>
 </section>
 
+<figure class="stem">
+  <blockquote>“Super rijschool met heel kundige instructeur.”</blockquote>
+  <figcaption>Paul R.</figcaption>
+</figure>
+
 <section class="weten" id="weten">
   <h2>Goed om te weten</h2>
   <dl>
@@ -316,12 +326,12 @@ footer a{display:inline-block;padding:4px 0;text-decoration:underline;text-under
     <label class="vol">Waar heb je interesse in?<select name="les" id="les"><optgroup label="Auto"><option>Auto: gratis proefles</option><option>Auto: losse les</option><option>Auto: 10 lessen</option><option>Auto: pakket 20 lessen</option><option>Auto: pakket 30 lessen</option><option>Auto: pakket 35 lessen</option><option>Auto: pakket 40 lessen</option></optgroup><optgroup label="Motor"><option>Motor: gratis proefles</option><option>Motor: losse les</option><option>Motor: 10 lessen</option><option>Motor: pakket 12 lessen</option><option>Motor: pakket 15 lessen</option><option>Motor: pakket 20 lessen</option></optgroup></select></label>
     <label class="vol">Wil je nog iets kwijt? (hoeft niet)<textarea name="extra"></textarea></label>
     <div class="stuur vol"><button class="knop" type="submit" value="wa">Verstuur met WhatsApp</button><button class="knop lijn" type="submit" value="mail">Verstuur met e-mail</button></div>
-    <p class="uitleg vol" id="status" role="status">Je bericht staat dan klaar in WhatsApp of je mail. Deze website bewaart niets en gebruikt geen cookies.</p>
+    <p class="uitleg vol" id="status" role="status">Je bericht staat dan klaar in WhatsApp of je mail. Deze website bewaart niets en gebruikt geen cookies. <a href="privacy/">Privacy</a></p>
   </form>
   <footer>
-    <p>Rijschool Fijten<br>Limburgia Plantsoen 77<br>6445 XD Brunssum</p>
+    <p>Rijschool Fijten<br>Limburgia Plantsoen 77<br>6445 XD Brunssum<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rijschool+Fijten%2C+Limburgia+Plantsoen+77%2C+6445+XD+Brunssum" target="_blank" rel="noopener">Plan je route</a></p>
     <p><a href="tel:+31620626749">06 206 267 49</a><br><a href="mailto:info@rijschoolfijten.nl">info@rijschoolfijten.nl</a></p>
-    <p>Website door Vaste Gast</p>
+    <p><a href="privacy/">Privacy</a><br>Website door Vaste Gast</p>
   </footer>
 </section>
 </main>
@@ -399,7 +409,8 @@ footer a{display:inline-block;padding:4px 0;text-decoration:underline;text-under
     const mail = e.submitter && e.submitter.value === 'mail';
     if (mail) location.href = 'mailto:info@rijschoolfijten.nl?subject=' + encodeURIComponent('Aanmelding rijles') + '&body=' + encodeURIComponent(tekst);
     else open('https://wa.me/31620626749?text=' + encodeURIComponent(tekst), '_blank', 'noopener');
-    status.textContent = `Je bericht staat klaar in ${mail ? 'je mail' : 'WhatsApp'}. Druk daar nog op verzenden. Lukt het niet? Bel 06 206 267 49.`;
+    status.classList.add('klaar');
+    status.textContent = `Bedankt! Je bericht staat klaar in ${mail ? 'je mail' : 'WhatsApp'}. Druk daar nog op verzenden. Lukt het niet? Bel 06 206 267 49.`;
   });
 })();
 </script>
