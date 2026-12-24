@@ -52,7 +52,7 @@ h2{font:800 clamp(40px,7.4vw,124px)/.92 var(--kop);letter-spacing:-.035em;text-w
 .kop .tel{font-weight:600;font-size:15.5px;padding:12px 0;font-variant-numeric:tabular-nums}
 
 /* opening */
-.hero{--s:min(93vw,152svh);--a:calc(var(--s)*.5);--woord:calc(var(--s)/4.72);--top:max(84px,calc((100svh - var(--s)*.575)*.42));position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden}
+.hero{--s:min(93vw,max(810px,(100svh - 184px)*1.95));--a:calc(var(--s)*.5);--woord:calc(var(--s)/4.72);--top:max(84px,calc((100svh - var(--s)*.575)*.42));position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden}
 .toneel{position:absolute;left:50%;top:var(--top);width:var(--s);margin-left:calc(var(--s)/-2)}
 .woord{position:relative;z-index:2;color:var(--blauw);will-change:transform}
 .woord svg{width:100%;height:auto;fill:currentColor;overflow:visible}
@@ -78,7 +78,7 @@ h2{font:800 clamp(40px,7.4vw,124px)/.92 var(--kop);letter-spacing:-.035em;text-w
 .lamp.l{left:0}.lamp.r{right:0}
 @keyframes aan{0%,62%{opacity:1}66%{opacity:.1}71%{opacity:.85}78%,100%{opacity:0}}
 .hoek{position:absolute;z-index:4;font-size:15.5px;line-height:1.4;font-weight:500}
-.hoek.lo{left:var(--pad);bottom:calc(34px + env(safe-area-inset-bottom));max-width:19ch;text-wrap:balance;font:700 clamp(22px,2vw,31px)/1.08 var(--kop);letter-spacing:-.02em}
+.hoek.lo{left:var(--pad);bottom:calc(34px + env(safe-area-inset-bottom));max-width:min(19ch,calc(50vw - 195px - var(--pad)));text-wrap:balance;font:700 clamp(22px,2vw,31px)/1.08 var(--kop);letter-spacing:-.02em}
 .hoek.ro{right:var(--pad);bottom:calc(34px + env(safe-area-inset-bottom));text-align:right;color:var(--zacht)}
 .hoek.ro b{display:block;color:var(--inkt);font-weight:600}
 .dock{position:absolute;z-index:5;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:7px;border-radius:21px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 0 0 1px rgba(13,15,19,.07),0 18px 44px -18px rgba(13,15,19,.42),inset 0 1px 0 #fff}
@@ -210,7 +210,7 @@ footer a{display:inline-block;padding:4px 0;text-decoration:underline;text-under
 @media(min-width:600px) and (max-width:1100px) and (orientation:portrait){.hero{--top:calc(78px + max(0px,(100svh - 640px)*.16))}}
 @media(max-width:350px){.merk{font-size:18px}.keuze button{padding:0 4px}.dock .knop{padding:0 13px;font-size:15.5px}}
 @media(max-width:980px) and (orientation:landscape){.hoek.ro{display:none}}
-@media(max-height:560px) and (min-width:561px) and (orientation:landscape){.hero{min-height:520px}.helm-t p{font-size:28px}.helm-t br{display:none}.helm-t.een{padding-top:14px}.helm-t.twee{bottom:14px}.helm-t .knop{margin-top:10px;min-height:46px}}
+@media(max-height:560px) and (min-width:561px) and (orientation:landscape){.hero{min-height:520px;--s:min(93vw,650px)}.helm-t p{font-size:28px}.helm-t br{display:none}.helm-t.een{padding-top:14px}.helm-t.twee{bottom:14px}.helm-t .knop{margin-top:10px;min-height:46px}}
 @media(max-width:760px) and (max-height:640px){.hoek.lo{font-size:19px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
