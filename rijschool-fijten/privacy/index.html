@@ -2,29 +2,40 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy | Rijschool Fijten</title>
-<meta name="description" content="Zo gaat Rijschool Fijten om met je gegevens.">
+<meta name="description" content="Hoe Rijschool Fijten met je gegevens omgaat.">
 <link rel="canonical" href="https://www.rijschoolfijten.nl/privacy/">
+<meta name="theme-color" content="#090c11">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Privacy | Rijschool Fijten">
+<meta property="og:description" content="Hoe Rijschool Fijten met je gegevens omgaat.">
+<meta property="og:url" content="https://www.rijschoolfijten.nl/privacy/">
+<meta property="og:image" content="https://www.rijschoolfijten.nl/assets/deel.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/icoon.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:"Instrument Sans";src:url(../assets/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:400 18px/1.6 "Instrument Sans",system-ui,sans-serif;color:#f6f5f2;background:#0e1011;padding:28px max(20px,5vw) 80px}
-a{color:#dcc08a;text-underline-offset:4px}
-:focus-visible{outline:3px solid #dcc08a;outline-offset:3px;border-radius:4px}
-.merk{display:inline-block;padding:8px 0;font:600 20px/1 "Instrument Sans",sans-serif;color:inherit;text-decoration:none}
-main{max-width:62ch;margin-top:clamp(56px,12vh,130px)}
-h1{font:600 clamp(38px,5vw,64px)/1.1 "Instrument Sans",sans-serif;letter-spacing:-.02em;margin-bottom:.5em}
-h2{font:600 24px/1.2 "Instrument Sans",sans-serif;letter-spacing:-.02em;margin:38px 0 8px}
-p+p{margin-top:12px}
-.knop{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;margin:28px 12px 0 0;border-radius:10px;background:#c9a96a;color:#0e1011;font-weight:600;text-decoration:none}
-.knop:hover{background:#dcc08a}.knop.lijn{background:none;color:#f6f5f2;box-shadow:inset 0 0 0 1px #7d8184}
-</style>
+<link rel="apple-touch-icon" href="../assets/icoon-180.png">
+<link rel="preload" href="../assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/stijl.css?v=1">
 </head>
 <body>
-<header><a class="merk" href="../">Rijschool Fijten</a></header>
-<main>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="kop"><div class="vak">
+  <a class="logo" href="../"><img src="../assets/logo.svg" width="1372" height="270" alt="Fijten auto motor, naar de voorpagina"></a>
+  <nav class="nav" aria-label="Hoofdmenu"><a href="../">Home</a><a href="../diensten/">Diensten</a><a href="../auto/">Auto</a><a href="../motor/">Motor</a><a href="../contact/">Contact</a></nav>
+  <a class="knop klein" href="../contact/?les=Auto%3A+gratis+proefles#aanmelden">Plan je proefles</a>
+  <button class="menuknop" id="menuknop" type="button" aria-haspopup="dialog">Menu<i aria-hidden="true"></i></button>
+</div></header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu-kop"><img src="../assets/logo.svg" width="1372" height="270" alt=""><button class="menuknop" type="button" data-sluit>Sluiten</button></div>
+  <nav aria-label="Menu"><a href="../">Home</a><a href="../diensten/">Diensten</a><a href="../auto/">Auto</a><a href="../motor/">Motor</a><a href="../contact/">Contact</a></nav>
+  <a class="knop" href="../contact/?les=Auto%3A+gratis+proefles#aanmelden">Plan je proefles</a>
+  <a class="belons" href="tel:+31620626749">Bel 06 206 267 49</a>
+</dialog>
+
+<main id="inhoud">
+<div class="vak lees">
 <h1>Privacy</h1>
 <p>We vragen alleen wat nodig is om je te kunnen helpen.</p>
 <h2>Deze website</h2>
@@ -36,7 +47,16 @@ p+p{margin-top:12px}
 <p>Je mag vragen welke gegevens we van je hebben en die laten aanpassen of verwijderen. Mail naar <a href="mailto:info@rijschoolfijten.nl">info@rijschoolfijten.nl</a> of bel <a href="tel:+31620626749">06 206 267 49</a>. Komen we er samen niet uit, dan kun je een klacht indienen bij de <a href="https://www.autoriteitpersoonsgegevens.nl/" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
 <h2>Wie zijn wij</h2>
 <p>Rijschool Fijten, Limburgia Plantsoen 77, 6445 XD Brunssum.</p>
-<a class="knop" href="../">Terug naar de website</a>
+</div>
 </main>
+
+<footer><div class="vak">
+  <img src="../assets/logo.svg" width="1372" height="270" alt="Fijten auto motor" loading="lazy">
+  <p>Limburgia Plantsoen 77<br>6445 XD Brunssum</p>
+  <p><a href="tel:+31620626749">06 206 267 49</a><br><a href="mailto:info@rijschoolfijten.nl">info@rijschoolfijten.nl</a></p>
+  <p><a href="../privacy/">Privacy</a><br>Website door Vaste Gast</p>
+</div></footer>
+<nav class="duim" aria-label="Snel contact"><a href="https://wa.me/31620626749?text=Hoi%2C%20ik%20heb%20interesse%20in%20rijles." target="_blank" rel="noopener">WhatsApp</a><a href="tel:+31620626749">Bellen</a><a href="../contact/#aanmelden">Aanmelden</a></nav>
+<script src="../assets/site.js?v=1" defer></script>
 </body>
 </html>
