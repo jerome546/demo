@@ -17,6 +17,8 @@
 <link rel="icon" href="assets/icoon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icoon-180.png">
 <link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="assets/heleauto-s.webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/heleauto.webp" media="(min-width:761px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" href="assets/voorkant-s.webp" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" imagesrcset="assets/voorkant-m.webp 1300w, assets/voorkant.webp 2400w" imagesizes="100vw" media="(min-width:761px)" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["LocalBusiness", "EducationalOrganization"], "@id": "https://www.rijschoolfijten.nl/#rijschool", "name": "Rijschool Fijten", "description": "Auto- en motorrijschool in Brunssum. Al meer dan 50 jaar dé vertrouwde naam in de regio.", "url": "https://www.rijschoolfijten.nl/", "image": "https://www.rijschoolfijten.nl/assets/deel.jpg", "telephone": "+31620626749", "email": "info@rijschoolfijten.nl", "address": {"@type": "PostalAddress", "streetAddress": "Limburgia Plantsoen 77", "postalCode": "6445 XD", "addressLocality": "Brunssum", "addressRegion": "Limburg", "addressCountry": "NL"}, "areaServed": ["Brunssum", "Heerlen", "Parkstad"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Rijlessen", "itemListElement": [{"@type": "Offer", "name": "Autorijles 60 minuten", "price": "57", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 30 lessen", "price": "1900", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 35 lessen", "price": "2410", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 40 lessen", "price": "2685", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Autopakket 45 lessen", "price": "2960", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorrijles 60 minuten", "price": "57", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 12 lessen", "price": "1045", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 15 lessen", "price": "1210", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 20 lessen", "price": "1485", "priceCurrency": "EUR"}, {"@type": "Offer", "name": "Motorpakket 25 lessen", "price": "1760", "priceCurrency": "EUR"}]}}</script>
@@ -62,10 +64,15 @@ h2{font:800 clamp(40px,7.4vw,124px)/.92 var(--kop);letter-spacing:-.035em;text-w
 .acties .lijn2{background:none;color:var(--inkt);box-shadow:inset 0 0 0 1.5px var(--inkt)}.acties .lijn2:hover{background:var(--inkt);color:#fff}
 .voorfoto{position:relative;flex:1;min-height:0;overflow:hidden}
 .voorfoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 74%;transform-origin:70% 60%;will-change:transform}
-.js .voorfoto picture{display:block;position:absolute;inset:0;animation:rijdt 1.3s var(--uit) both}
-.js .intro>*{animation:op .9s var(--uit) both}.js .intro>div{animation-delay:.12s}
-@keyframes op{from{transform:translateY(22px);opacity:0}}
-@keyframes rijdt{from{transform:translateX(9%);opacity:0}}
+.hero{position:relative}
+/* opening: camera rijdt naar de auto, daarna vliegt de tekst binnen */
+.film .intro>*{visibility:hidden}
+.opening{position:absolute;inset:0;z-index:2;overflow:hidden;background:#fff;pointer-events:none}
+.opening img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform,opacity;backface-visibility:hidden}
+.opening.staand .heel{-webkit-mask:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+.opening .dichtbij{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 88%,transparent),linear-gradient(transparent,#000 16%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 88%,transparent),linear-gradient(transparent,#000 16%,#000 90%,transparent);mask-composite:intersect}
+.film .kop nav,.film .kop .tel{opacity:0}
+.w{display:inline-block}
 
 /* belofte */
 .belofte{padding:clamp(110px,19vh,220px) var(--pad) clamp(90px,15vh,180px)}
@@ -215,7 +222,7 @@ footer a{display:inline-block;padding:4px 0;text-decoration:underline;text-under
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js')</script>
+<script>(d=>{d.classList.add('js');if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('film');setTimeout(()=>d.classList.remove('film'),6000)}})(document.documentElement)</script>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="kop" id="kop">
   <a class="merk" href="#top" aria-label="Rijschool Fijten, naar boven">Rijschool Fijten</a>
@@ -232,6 +239,7 @@ footer a{display:inline-block;padding:4px 0;text-decoration:underline;text-under
       <div class="acties"><a class="knop" href="#aanmelden" data-kies="Auto: gratis proefles">Gratis proefles</a><a class="knop lijn2" href="#auto">Bekijk prijzen</a></div>
     </div>
   </div>
+  <div class="opening" id="opening" aria-hidden="true" hidden><picture><source media="(max-width:760px)" srcset="assets/heleauto-s.webp"><img class="heel" src="assets/heleauto.webp" width="1572" height="860" alt=""></picture><img class="dichtbij" alt=""></div>
   <div class="voorfoto" id="voorfoto"><picture><source media="(max-width:760px)" srcset="assets/voorkant-s.webp"><img src="assets/voorkant.webp" srcset="assets/voorkant-m.webp 1300w, assets/voorkant.webp 2400w" sizes="100vw" width="2400" height="1598" alt="Zijkant van de zwarte Mercedes lesauto, met de velg in beeld" fetchpriority="high"></picture></div>
 </section>
 
@@ -329,6 +337,60 @@ footer a{display:inline-block;padding:4px 0;text-decoration:underline;text-under
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const rustig = matchMedia('(prefers-reduced-motion: reduce)');
   const klem = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  /* opening: van de hele auto naar de velg, daarna de tekst */
+  (async () => {
+    const d = document.documentElement, op = $('#opening'), foto = $('#voorfoto img'), intro = $('.intro'), hero = $('#top');
+    const klaar = () => { op.remove(); d.classList.remove('film'); };
+    if (!d.classList.contains('film') || scrollY > 40) return klaar();
+    const heel = op.querySelector('.heel'), dicht = op.querySelector('.dichtbij');
+    /* 3x3-matrices: beeldpunt op de ene foto -> zelfde punt op de andere */
+    const maal = (a, b) => a.map((_, i) => { const r = i / 3 | 0, k = i % 3; return a[r * 3] * b[k] + a[r * 3 + 1] * b[k + 3] + a[r * 3 + 2] * b[k + 6]; });
+    const schaalM = (s, x, y) => [s, 0, x, 0, s, y, 0, 0, 1];
+    const css = m => { const n = m.map(v => v / m[8]); return `matrix3d(${[n[0], n[3], 0, n[6], n[1], n[4], 0, n[7], 0, 0, 1, 0, n[2], n[5], 0, 1].map(v => +v.toFixed(7)).join()})`; };
+    const KOPPEL = [0.942693, 0.080382, -174.081, -0.252057, 1.12692, -195.233, -0.000401824, 2.4269e-05, 1.0];
+    const wacht = Promise.all([heel.decode(), foto.decode()]);
+    const B = hero.clientWidth, H = hero.clientHeight, staand = B / H < 1.45;
+    const s0 = staand ? B * 1.1 / 1572 : Math.max(B / 1572, H / 860);
+    const A0 = schaalM(s0, (B - 1572 * s0) * .5, staand ? H * .54 - 430 * s0 : (H - 860 * s0) * .7);
+    heel.style.transform = css(A0); op.classList.toggle('staand', staand); op.hidden = false;
+    try { await Promise.race([wacht, new Promise((_, nee) => setTimeout(nee, 3000))]); } catch { return klaar(); }
+    /* waar de scherpe foto straks precies staat */
+    const vak = foto.parentElement.parentElement, top = vak.offsetTop, nw = foto.naturalWidth, nh = foto.naturalHeight;
+    const kf = Math.max(vak.clientWidth / nw, vak.clientHeight / nh), [px, py] = getComputedStyle(foto).objectPosition.split(' ').map(parseFloat);
+    const fx = (vak.clientWidth - nw * kf) * px / 100, fy = top + (vak.clientHeight - nh * kf) * py / 100;
+    dicht.src = foto.currentSrc; dicht.style.width = nw * kf + 'px'; dicht.style.height = nh * kf + 'px'; dicht.style.opacity = 0;
+    await dicht.decode().catch(() => {});
+    const uitsnede = foto.currentSrc.includes('voorkant-s'), e = nw * kf / (uitsnede ? 1024 * .795 : 1024);
+    const A1 = maal(schaalM(e, fx - (uitsnede ? 1024 * .17 * e : 0), fy - (uitsnede ? 682 * .02 * e : 0)), KOPPEL);
+    /* camera: begin en eind vallen samen op wiel en ster */
+    const punt = (m, x, y) => { const w = m[6] * x + m[7] * y + m[8]; return [(m[0] * x + m[1] * y + m[2]) / w, (m[3] * x + m[4] * y + m[5]) / w]; };
+    const [w0, r0, w1, r1] = [punt(A0, 745, 625), punt(A0, 234, 493), punt(A1, 745, 625), punt(A1, 234, 493)];
+    const z = Math.hypot(w0[0] - r0[0], w0[1] - r0[1]) / Math.hypot(w1[0] - r1[0], w1[1] - r1[1]);
+    const vx = (w0[0] - z * w1[0]) / (1 - z), vy = (w0[1] - z * w1[1]) / (1 - z);
+    const camera = s => schaalM(s, vx * (1 - s), vy * (1 - s));
+    const begin = maal(camera(1 / z), A0), n = 48, kA = [], kB = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, q = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, c = camera(z ** (1 - q));
+      const m = begin.map((v, j) => v / begin[8] * (1 - q) + A1[j] / A1[8] * q);
+      kA.push({transform: css(maal(c, m))}); kB.push({transform: css(maal(c, schaalM(1, fx, fy)))});
+    }
+    const duur = 2600, o = {duration: duur, delay: 350, fill: 'both'}, uit = 'cubic-bezier(.16,1,.3,1)';
+    const h1 = intro.querySelector('h1');
+    [...h1.childNodes].filter(k => k.nodeType === 3).forEach(k => k.replaceWith(...k.data.split(/( )/).map(w => { if (!w.trim()) return w; const s = document.createElement('span'); s.className = 'w'; s.textContent = w; return s; })));
+    const ver = Math.min(420, B * .5), vlieg = (el, x, i) => el.animate([{transform: `translate3d(${x}px,0,0)`, opacity: 0}, {opacity: 1, offset: .45}, {transform: 'none', opacity: 1}], {duration: 1150, delay: 350 + duur * .8 + i * 75, easing: uit, fill: 'backwards'});
+    const spel = [heel.animate(kA, o), dicht.animate(kB, o),
+      dicht.animate([{opacity: 0}, {opacity: 0, offset: .56}, {opacity: 1, offset: .78}, {opacity: 1}], o),
+      op.animate([{clipPath: 'inset(0)', easing: 'linear'}, {clipPath: 'inset(0)', offset: .66, easing: 'cubic-bezier(.65,0,.2,1)'}, {clipPath: `inset(${top}px 0 0)`}], o),
+      op.animate([{opacity: 1}, {opacity: 1, offset: .86}, {opacity: 0}], o),
+      ...$$('.kop nav,.kop .tel').map(k => k.animate([{opacity: 0}, {opacity: 1}], {duration: 500, delay: 350 + duur * .82, fill: 'backwards'})),
+      ...[...h1.querySelectorAll('.w')].map((w, i) => vlieg(w, -ver, i)),
+      ...[...intro.querySelectorAll('p,.acties .knop')].map((w, i) => vlieg(w, ver, i + 3))];
+    d.classList.remove('film');
+    const door = () => spel.forEach(a => a.finish());
+    addEventListener('resize', door, {once: true}); addEventListener('scroll', door, {once: true, passive: true});
+    spel[0].finished.then(() => op.remove());
+  })();
 
   /* beelden en prijzen komen in beeld */
   $$('.pakketten').forEach(l => [...l.children].forEach((li, i) => li.style.setProperty('--i', i)));
