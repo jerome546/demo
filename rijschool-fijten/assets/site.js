@@ -21,6 +21,19 @@
     $$('.slagen').forEach(e => zien.observe(e));
   }
 
+  /* tekst en foto's komen rustig in beeld; wat bij het openen al zichtbaar is blijft staan */
+  const op = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    op.unobserve(e.target);
+    e.target.classList.add('komt');
+    requestAnimationFrame(() => requestAnimationFrame(() => e.target.classList.remove('wacht')));
+  }), {rootMargin: '0px 0px -12% 0px'});
+  $$('.op,.beeld,.stappen,.klassen,.pakketten').forEach(e => {
+    if (e.getBoundingClientRect().top < innerHeight) return;
+    e.classList.add('wacht');
+    op.observe(e);
+  });
+
   const form = $('#aanmelden');
   if (!form) return;
   const les = $('#les'), status = $('#status'), wens = new URLSearchParams(location.search).get('les');
