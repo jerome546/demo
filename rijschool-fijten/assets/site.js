@@ -34,6 +34,17 @@
     op.observe(e);
   });
 
+  /* recensies schuiven rustig door; stil bij muis erop, met de knop of bij 'minder beweging' */
+  const rec = $('.band-rec'), stop = $('#recstop');
+  if (rec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const kopie = rec.firstElementChild.cloneNode(true);
+    kopie.setAttribute('aria-hidden', 'true');
+    rec.append(kopie);
+    rec.classList.add('loopt');
+    stop.hidden = false;
+    stop.addEventListener('click', () => { stop.textContent = rec.classList.toggle('stil') ? 'Speel af' : 'Pauzeer'; });
+  }
+
   const form = $('#aanmelden');
   if (!form) return;
   const les = $('#les'), status = $('#status'), wens = new URLSearchParams(location.search).get('les');
