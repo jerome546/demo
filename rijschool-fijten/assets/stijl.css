@@ -138,6 +138,7 @@ figure{margin-top:26px;padding-left:20px;border-left:3px solid var(--blauw)}bloc
 .lijst b .heel{font-size:inherit;color:inherit}.heel{white-space:nowrap}
 .kort .beeld{--r:2!important}.kort .in{font-size:clamp(20px,1.8vw,25px);color:var(--inkt)}
 .verhaal .op p{margin-top:18px;max-width:56ch;color:var(--grijs);text-wrap:pretty}.verhaal .op h2+p{margin-top:22px}
+mark{color:var(--inkt);font-weight:600;background:linear-gradient(transparent 64%,#d3e4fc 64%)}
 .verhaal .op .nadruk{margin-top:26px;padding:18px 22px;border-radius:12px;background:var(--licht);color:var(--inkt);font-weight:600}
 .juridisch{margin-top:34px;max-width:80ch;font-size:15px;line-height:1.5;color:var(--grijs)}.juridisch p+p{margin-top:4px}
 .los small{display:block;max-width:34ch;font-size:15px;line-height:1.4;color:var(--grijs)}
@@ -150,7 +151,6 @@ figure{margin-top:26px;padding-left:20px;border-left:3px solid var(--blauw)}bloc
 .band-rec.loopt{overflow:hidden}.band-rec.loopt ul{animation:schuif 75s linear infinite}
 .band-rec.loopt:hover ul,.band-rec.loopt:focus-visible ul,.band-rec.stil ul{animation-play-state:paused}
 @keyframes schuif{to{transform:translateX(-100%)}}
-.rec-voet{margin-top:18px;font-size:16px;color:var(--grijs)}.rec-voet a{color:var(--blauw);text-decoration:underline;text-underline-offset:4px}
 .vanaf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;margin-block:clamp(20px,4vh,40px) var(--ruim);border-radius:14px;overflow:hidden;background:var(--licht)}
 .mens{--r:1.15}.mens img{object-position:50% 12%}.vanaf .beeld{--r:1.15!important;border-radius:0}.vanaf .beeld img{object-position:50% 0}.vanaf .op{padding:clamp(24px,5vw,80px)}.vanaf p{margin-top:12px;max-width:34ch;color:var(--grijs)}.vanaf .knop{margin-top:26px}
 .prijs-blok{padding-top:0;padding-bottom:clamp(28px,4vh,44px)}
