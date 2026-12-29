@@ -154,7 +154,7 @@ mark{color:var(--inkt);font-weight:600;background:linear-gradient(transparent 64
 .vanaf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;margin-block:clamp(20px,4vh,40px) var(--ruim);border-radius:14px;overflow:hidden;background:var(--licht)}
 .mens{--r:1.15}.mens img{object-position:50% 12%}.vanaf .beeld{--r:1.15!important;border-radius:0}.vanaf .beeld img{object-position:50% 0}.vanaf .op{padding:clamp(24px,5vw,80px)}.vanaf p{margin-top:12px;max-width:34ch;color:var(--grijs)}.vanaf .knop{margin-top:26px}
 .prijs-blok{padding-top:0;padding-bottom:clamp(28px,4vh,44px)}
-.terug:has(+.terug){margin-bottom:0!important}.terug{display:inline-block;margin-right:24px;margin-bottom:var(--ruim);padding:10px 0;color:var(--blauw);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.korting{margin-top:20px;padding-left:14px;border-left:2px solid var(--blauw);font-size:16px;line-height:1.5;color:var(--inkt)}.terug:has(+.terug){margin-bottom:0!important}.terug{display:inline-block;margin-right:24px;margin-bottom:var(--ruim);padding:10px 0;color:var(--blauw);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 
 /* contact */
 .twee{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px clamp(28px,6vw,90px);align-items:start}
